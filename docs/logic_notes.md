@@ -2,6 +2,8 @@
 
 * Probably skip prologue sequence 1 (and maybe 2 as well), as there are no checks in it.
 * 27 items in Sphere 0, assuming player starts with Iron Sword unless Tree Branch can act as one too. Not too bad.
+* Forest Temple should always allow you to exit.
+* All elemental rooms should have their layout changed such that you can leave them without the element.
 * The guard in front of Draganeu Village should be changed to never block you.
 * The rock on top of Radulf's House should be removed permanently.
 * Helping Rovella save her brother should be removed.
@@ -10,6 +12,7 @@
 * NPC blocking connection Cales Village - South West Cales should be removed, and thus also The Word cutscene in the Chapel.
 * Electricity is very underrepresented in the game due to it being the last element you get before the final gauntlet. Might want to modify some puzzles/roadblocks to require Electricity to give it more purpose.
 * NPC blocking the way directly south of Essedegat Oasis should probably be removed.
+* Tramunt NPCs should stay after obtaining Wind Container, or their entire trade quest including the Heavy Ball should be removed.
 
 
 # Connections
@@ -34,6 +37,8 @@
 * South Tramunt - Tramunt Village: Earth
 * South Tramunt - South Draganeu: No requirements
 * South Tramunt - Tramunt Mountains: Heavy Ball
+* East Tramunt - Tramunt Mountains: Wind
+* Tramunt Mountains - Wind Temple: Heavy Ball OR Wind
 * Tramunt Village - Tramunt Mountains: Heavy Ball
 * South Draganeu - Draganeu Village: (Fire AND Ice) OR (Fire AND Nature) OR (Nature AND Ice) OR Water
 * South Draganeu - North Vil-laraig: No requirements
@@ -55,8 +60,10 @@
 * Outer Vil-laraig - North East Cales: No requirements
 * Vil-laraig Ruins Left - Vil-laraig Ruins Center: Wind
 * Vil-laraig Ruins Center - Vil-laraig Ruins Right: Wind AND Earth
+* Vil-laraig Ruins Right - Lower Vil-laraig: Water AND Earth
 * Upper Vil-laraig - Vil-laraig Ruins Center: No requirements
 * Lower Vil-laraig - Vil-laraig Ruins Center: Electricity
+* Lower Vil-laraig - Electricity Temple: Fire AND Ice AND Water AND Earth AND Wind
 * North Essedegat - East Essedegat: Water OR Wind
 * North Essedegat - Essedegat Oasis: (Water OR Wind) AND Earth
 * East Essedegat - South West Cales: No requirements
@@ -69,15 +76,16 @@
 * North East Cales - Cales Village: No requirements
 * The Academy Village - North East Cales: Ice
 * The Academy Village - Outer Vil-laraig: Ice
-* The Academy Village - Trial of the Elements B1F: Fire
-* The Academy Village - The Academy Castle: Fire Container AND Nature Container AND Ice Container AND Water Container AND Earth Container AND Wind Container AND Electricity Container 
-* Trial of the Elements B1F - Trial of the Elements B2F: 4 Fire Trial Tablet Fragments AND Nature
-* Trial of the Elements B2F - Trial of the Elements B3F: 4 Nature Trial Tablet Fragments AND Ice
-* Trial of the Elements B3F - Trial of the Elements B4F: 4 Ice Trial Tablet Fragments AND Water
-* Trial of the Elements B4F - Trial of the Elements B5F: TBD
-* Trial of the Elements B5F - Trial of the Elements B6F: TBD
-* Trial of the Elements B6F - Trial of the Elements B7F: TBD
-* Trial of the Elements B7F - Trial of the Elements B8F: TBD
+* The Academy Village - Trial of the Elements: No requirements
+* The Academy Village - The Academy Castle: 7 Elemental Containers
+* Trial of the Elements - Trial of the Fire Element: Fire
+* Trial of the Fire Element - Trial of the Nature Element: 4 Fire Trial Tablet Fragments AND Nature
+* Trial of the Nature Element - Trial of the Ice Element: 4 Nature Trial Tablet Fragments AND Ice
+* Trial of the Ice Element - Trial of the Water Element: 4 Ice Trial Tablet Fragments AND Water
+* Trial of the Water Element - Trial of the Earth Element: 4 Water Trial Tablet Fragments AND Earth
+* Trial of the Earth Element - Trial of the Wind Element: 4 Earth Trial Tablet Fragments AND Wind
+* Trial of the Wind Element - Trial of the Electricity Element: 4 Wind Trial Tablet Fragments AND Electricity
+* Trial of the Electricity Element - Trial of the Hydra: 4 Electricity Trial Tablet Fragments
 
 
 # Items
@@ -116,7 +124,7 @@
 * Chest near Graveyard (no requirements): 10 coins
 * Left Chest inside Cave North of Fire Slug Farm (no requirements): 10 coins
 * Right Chest inside Cave North of Fire Slug Farm (no requirements): Medium Health Potion
-* Mana Shard above Cave North of Fire Slug Farm (Wind)
+* Mana Shard above Cave North of Fire Slug Farm (Nature OR Wind)
 * Rope from Roc (no requirements)
 * Elementadium Ore inside Cave West (Rope)
 * Chest inside Cave North of Rogentia Village (no requirements): 5 coins
@@ -132,7 +140,7 @@
 * Chest inside Cave Left of Rogentia Mines (no requirements): Small Attack Potion
 * Heart Piece near Fire Temple (Wind)
 * Heart Piece through Mole Lava Cave (no requirements)
-* Chest North West Mountainside (Fire AND Wind): TBD
+* Elementadium Ore Cave North West Mountainside (Fire AND Nature AND Earth AND Wind)
 
 
 ### Fire Temple
@@ -174,7 +182,7 @@
 * Chest near Thorn Field (Fire): Medium Health Potion
 * Journal Page inside Pit near Amalric's House (Fire): Page 15
 * Bottom Chest inside Pit near Amalric's House (Fire OR (Inner Fageda requirements AND Water)): Heart Piece
-* Top Chest inside Pit near Amalric's House ((Fire OR (Inner Fageda requirements AND Water)) AND Wind): TBD
+* Top Chest inside Pit near Amalric's House ((Fire OR (Inner Fageda requirements AND Water)) AND Wind): Mana Shard
 * Chest on Ledge near Path to Village (Nature): 20 coins
 * Heart Piece North of Nature Temple (Water)
 
@@ -242,7 +250,6 @@
 
 
 ### East Tramunt
-* Chest near Entrance to Draganeu Mountains (Wind): TBD
 * Chest East of Mountain Top with 2 Pillars (Fire AND Rope): Agate Mineral
 * Chest near Entrance to West Draganeu (Fire AND Rope): 20 coins
 
@@ -261,7 +268,42 @@
 
 
 ### Tramunt Mountains
-* 
+* Chest North East across Gap (Wind): 40 coins
+* Chest near Entrance to Draganeu Mountains (Nature OR Wind): 20 coins
+* Journal Page at Camp North East (Wind): Page 4
+* Chest on Ledge West of Village (no requirements): 50 coins
+* Map of Tramunt from Xan (120 coins)
+* Journal Page at Camp on Ledge in Village (no requirements): Page 5
+* Chest East of Wind Temple (Heavy Ball OR Wind): 50 coins
+* Elementadium Ore in Cave with Two Pillars (Heavy Ball AND Fire AND Earth AND Wind)
+* Chest in Passage Cave Upper (no requirements): 50 coins
+* Mana Shard West of Wind Temple (Heavy Ball AND Wind)
+* Bottom Left Chest in Wind Tunnel Cave (Heavy Ball AND Fire): Wallet
+* Bottom Right Chest in Wind Tunnel Cave (Heavy Ball AND Fire AND Earth): 40 coins
+* Top Left Chest in Wind Tunnel Cave (Heavy Ball AND Fire AND Earth): 40 coins
+* Top Right Chest in Wind Tunnel Cave (Heavy Ball AND Fire AND Earth): 40 coins
+
+
+### Wind Temple
+* 1F Chest in South East Room (Wind): 20 coins & Scroll 5
+* 1F Heart Piece Chest (Wind): Heart Piece
+* 1F Map Chest (no requirements): Map & Scroll 2
+* 1F Boss Heart Container (Boss Key AND Wind AND 2 Small Keys): Heart Container
+* 1F Wind Container Pedestal (Boss Key AND Wind AND 2 Small Keys): Wind Container
+* 2F Chest in Central Room (no requirements): 10 coins
+* 2F Skeleton in Room South (no requirements): Scroll 1
+* 2F Chest in Room South East (Earth): Sewing Kit
+* 2F Chest in Room North West (Earth): Large Defense Potion
+* 2F Chest in Room North East (Fire AND Ice): Small Key
+* 3F Chest in Central Room (no requirements): 50 coins
+* 3F Chest in North East Room (Earth): Small Key
+* 3F Chest in North West Room (Earth): Small Key & Scroll 3
+* 4F Big Chest (Wind): Boss Key
+* 4F Mana Shard Chest (Fire AND Ice AND 1 Small Key): Mana Shard
+* 4F Chest in North East Room (Wind AND 1 Small Key): Large Attack Potion
+* 5F Chest in East Room (Wind AND 1 Small Key): 50 coins
+* 5F Scroll on Table North West (1 Small Key): Scroll 4
+* 5F Wind Element Pedestal (2 Small Keys): Wind Element
 
 
 ## Draganeu
@@ -367,10 +409,10 @@
 * Chest South West of Earth Temple (Water): 20 coins
 * Heart Piece near Worm Trap (no requirements)
 * Map of Essedegat from Xan (100 coins AND Water AND Earth)
-* Chest on Ledge South of Xan (Nature AND Water AND Earth AND Wind): TBD
+* Chest on Ledge South of Xan (Nature AND Water AND Earth AND Wind): 50 coins
 * Heart Piece at Colossus Trial (Earth)
 * Journal Page at Camp East (Water AND Earth): Page 13
-* Chest on Ledge West of Colossus Trial (Nature AND Water AND Earth AND Wind): TBD
+* Chest on Ledge West of Colossus Trial (Nature AND Water AND Earth AND Wind): 50 coins
 
 
 ### Earth Temple
@@ -403,9 +445,9 @@
 * Heart Piece outside North East Caves (Ice AND Water)
 * Chest in North East Caves (Fire AND Nature): Mana Shard
 * Cales Obelisk (Water)
-* Chest in Cave East of Cales Obelisk (Water AND Wind): TBD
+* Chest in Cave East of Cales Obelisk (Fire AND Water AND Wind): Sewing Kit
 * Elementadium Ore West of Water Temple (Water)
-* Heart Piece West of Water Temple (Water AND Wind?)
+* Heart Piece East of Water Temple (Water AND Earth AND Wind)
 
 
 ### South West Cales
@@ -415,7 +457,6 @@
 * Chest in Pit below Statue (Fire AND (Ice OR Water OR Wind)): Mana Shard
 * Chest near Ship Wreck (no requirements): Wallet
 * First Chest in Cave South of Cales Village (Nature AND Ice AND Water): 10 coins
-* Second Chest in Cave South of Cales Village (Nature AND Ice AND Water AND Earth AND Wind): TBD
 * Chest in Cave South West near Shipwreck (Water): Heart Piece
 
 
@@ -464,7 +505,7 @@ Global requirements: Nature
 
 ### North Vil-laraig
 * Elementadium Ore in Cave North West (Ice AND Earth)
-* Chest on Ledge North West (Nature AND Electricity): TBD
+* Chest on Ledge North West (Nature AND Electricity): 100 coins
 * Heart Piece on Ledge West of Upper Vil-laraig (Fire AND Wind AND Nature)
 * Vil-laraig Obelisk (Water)
 
@@ -494,11 +535,26 @@ Global requirements: Nature
 * Vil-laraig Shop Bottom Floor Right Table 3 Item 1 (35 coins): Medium Mana Potion
 * Vil-laraig Shop Bottom Floor Right Table 3 Item 2 (35 coins): Medium Mana Potion
 * Vil-laraig Shop Bottom Floor Right Table 3 Item 3 (35 coins): Medium Mana Potion
+* Vil-laraig Shop Top Floor Top Left Table Item 1 (VIP Pass AND 75 coins): Large Attack Potion
+* Vil-laraig Shop Top Floor Top Left Table Item 2 (VIP Pass AND 35 coins): Small Attack Potion
+* Vil-laraig Shop Top Floor Top Right Table Item 1 (VIP Pass AND 75 coins): Large Defense Potion
+* Vil-laraig Shop Top Floor Top Right Table Item 2 (VIP Pass AND 35 coins): Small Defense Potion
+* Vil-laraig Shop Top Floor Bottom Left Table Item 1 (VIP Pass AND 249 coins): Mana Shard
+* Vil-laraig Shop Top Floor Bottom Left Table Item 2 (VIP Pass AND 249 coins): Fluorite
+* Vil-laraig Shop Top Floor Bottom Right Table Item 1 (VIP Pass AND 249 coins): Heart Piece
+* Vil-laraig Shop Top Floor Bottom Right Table Item 2 (VIP Pass AND 100 coins): Revive Potion
 * Chest in House North West (no requirements): 40 coins
 
 
 ### Lower Vil-laraig
-* 
+* Chest in Ruined House South East (no requirements): Large Health Potion
+* Chest in Ruined House East (Ice AND Electricity): Mana Shard
+* Chest near Fence (no requirements): 50 coins
+* Map of Vil-laraig from Xan (140 coins)
+* Chest in House South East (no requirements): 20 coins
+* Chest in House East (no requirements): 20 coins
+* Journal Page on House Roof (no requirements): Page 9
+* VIP Pass from Foreman (Electricity Container): VIP Pass
 
 
 ### Vil-laraig Ruins Left
@@ -514,25 +570,48 @@ Global requirements: Nature
 
 
 ### Vil-laraig Ruins Right
-* 
+* Journal Page at Camp in House (no requirements): Page 8
+
+
+### Electricity Temple
+Global requirements: Ice AND Earth AND Wind
+* 1F Chest in Central Room (Water AND Electricity): Large Health Potion
+* 1F Chest in Room East of Conveyor Pit (Electricity): 50 coins
+* 1F Electricity Element Pedestal (Nature AND 3 Small Keys): Electricity Element
+* 1F Chest in Room South of Element Room (Nature AND Electricity AND 2 Small Keys): Large Mana Potion & Scroll 4
+* 1F Map Chest (no requirements): Map & Scroll 3
+* 1F Big Chest (Electricity AND 1 Small Key): Boss Key & Scroll 6
+* 2F Chest in South West Room (no requirements): Small Key & Scroll 1
+* 2F Chest in East Room (no requirements): Small Key
+* 3F Chest in Conveyor Room (no requirements): Small Key & Scroll 2
+* 3F Heart Piece Chest (Nature AND 2 Small Keys): Heart Piece
+* 3F Chest in North West Room (Nature AND Water AND Electricity AND 2 Small Keys): Small Key & Scroll 5
+* 3F Chest South of Boss Room (Nature AND 2 Small Keys): 50 coins
+* 3F Mana Shard Chest (Nature AND 2 Small Keys): Mana Shard
+* 3F Boss Heart Container (Boss Key AND Nature AND Electricity AND 2 Small Keys): Heart Container
+* 3F Electricity Container Pedestal (Boss Key AND Electricity): Electricity Container
 
 
 ## The Academy
-
-* Journal Page at Camp North of Castle (North Vil-laraig requirements AND Ice AND Wind AND Earth AND Electricity): Page TBD
+* Journal Page at Camp North of Castle (North Vil-laraig requirements AND Ice AND Wind AND Earth AND Electricity): Page 1
+* Chest North of Camp (North Vil-laraig requirements AND Water): 100 coins
 
 
 ### The Academy Village
-
 * The Academy Obelisk (no requirements)
 * Chest inside House South West Left (no requirements): 10 coins
-* Chest inside House South (TBD): TBD
+* Chest inside House South (6 Elemental Containers): 20 coins
 * Journal Page inside House South East Left (no requirements): Page 16
-* Chest inside House South East Right (TBD): TBD
+* Chest inside House South East Right (6 Elemental Containers): 20 coins
 * Chest inside Tavern (5 Elemental Containers): 40 coins
 
 
-### Trial of the Elements B1F
+### The Academy Castle
+* Map of The Academy from Xan (160 coins)
+* Compass from Xan (Completed Bestiary): Compass
+
+
+### Trial of the Fire Element
 
 * Chest South West (no requirements): Tablet Fragment
 * Chest North West (no requirements): Tablet Fragment
@@ -541,7 +620,7 @@ Global requirements: Nature
 * Chest Central Room (4 Tablet Fragments): Heart Piece
 
 
-### Trial of the Elements B2F
+### Trial of the Nature Element
 
 * Chest South West (no requirements): Tablet Fragment
 * Chest North West (no requirements): Tablet Fragment
@@ -550,51 +629,51 @@ Global requirements: Nature
 * Chest Central Room (4 Tablet Fragments): Mana Shard
 
 
-### Trial of the Elements B3F
+### Trial of the Ice Element
 
 * Chest South West (no requirements): Tablet Fragment
 * Chest North West (no requirements): Tablet Fragment
 * Chest South East (no requirements): Tablet Fragment
 * Chest North East (no requirements): Tablet Fragment
-* Chest Central Room (4 Tablet Fragments): TBD
+* Chest Central Room (4 Tablet Fragments): Heart Piece
 
 
-### Trial of the Elements B4F
-
-* Chest South West (no requirements): Tablet Fragment
-* Chest North West (no requirements): Tablet Fragment
-* Chest South East (no requirements): Tablet Fragment
-* Chest North East (no requirements): Tablet Fragment
-* Chest Central Room (4 Tablet Fragments): TBD
-
-
-### Trial of the Elements B5F
+### Trial of the Water Element
 
 * Chest South West (no requirements): Tablet Fragment
 * Chest North West (no requirements): Tablet Fragment
 * Chest South East (no requirements): Tablet Fragment
 * Chest North East (no requirements): Tablet Fragment
-* Chest Central Room (4 Tablet Fragments): TBD
+* Chest Central Room (4 Tablet Fragments): Mana Shard
 
 
-### Trial of the Elements B6F
-
-* Chest South West (no requirements): Tablet Fragment
-* Chest North West (no requirements): Tablet Fragment
-* Chest South East (no requirements): Tablet Fragment
-* Chest North East (no requirements): Tablet Fragment
-* Chest Central Room (4 Tablet Fragments): TBD
-
-
-### Trial of the Elements B7F
+### Trial of the Earth Element
 
 * Chest South West (no requirements): Tablet Fragment
 * Chest North West (no requirements): Tablet Fragment
 * Chest South East (no requirements): Tablet Fragment
 * Chest North East (no requirements): Tablet Fragment
-* Chest Central Room (4 Tablet Fragments): TBD
+* Chest Central Room (4 Tablet Fragments): Heart Piece
 
 
-### Trial of the Elements B8F
+### Trial of the Wind Element
 
-*
+* Chest South West (no requirements): Tablet Fragment
+* Chest North West (no requirements): Tablet Fragment
+* Chest South East (no requirements): Tablet Fragment
+* Chest North East (no requirements): Tablet Fragment
+* Chest Central Room (4 Tablet Fragments): Mana Shard
+
+
+### Trial of the Electricity Element
+
+* Chest South West (no requirements): Tablet Fragment
+* Chest North West (no requirements): Tablet Fragment
+* Chest South East (no requirements): Tablet Fragment
+* Chest North East (no requirements): Tablet Fragment
+* Chest Central Room (4 Tablet Fragments): 100 coins
+
+
+### Trial of the Hydra
+
+* Boss Heart Container

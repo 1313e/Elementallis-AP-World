@@ -77,7 +77,9 @@
 * The Academy Village - North East Cales: Ice
 * The Academy Village - Outer Vil-laraig: Ice
 * The Academy Village - Trial of the Elements: No requirements
-* The Academy Village - The Academy Castle: 7 Elemental Containers
+* The Academy Village - The Academy Courtyard: 7 Elemental Containers
+* The Academy Courtyard - The Academy Castle: No requirements
+* The Academy Castle - Aether Temple: 2 Academy Small Keys AND Fire AND Ice AND (Earth OR (Nature AND Wind))
 * Trial of the Elements - Trial of the Fire Element: Fire
 * Trial of the Fire Element - Trial of the Nature Element: 4 Fire Trial Tablet Fragments AND Nature
 * Trial of the Nature Element - Trial of the Ice Element: 4 Nature Trial Tablet Fragments AND Ice
@@ -606,9 +608,43 @@ Global requirements: Ice AND Earth AND Wind
 * Chest inside Tavern (5 Elemental Containers): 40 coins
 
 
-### The Academy Castle
+### The Academy Courtyard
 * Map of The Academy from Xan (160 coins)
 * Compass from Xan (Completed Bestiary): Compass
+
+
+### The Academy Castle
+* Chest in Dining Room (no requirements): Revive Potion
+* Chest in Left Student Dorm Room (no requirements): 50 coins
+* Chest in Right Student Dorm Room (no requirements): 50 coins
+* Chest in Right Lecture Room (no requirements): 50 coins
+* Left Chest in Staff Room (no requirements): Large Health Potion
+* Right Chest in Staff Room (no requirements): 50 coins
+* Chest in Headmaster's Room (no requirements): Small Key
+* Chest in Theater Room (1 Academy Small Key): Small Key
+* Top Left Chest in Workbench Room (2 Academy Small Keys AND Fire AND Ice AND (Nature OR Earth) AND Wind): 100 coins
+* Bottom Right Chest 1 in Workbench Room (2 Academy Small Keys AND Fire AND Ice AND (Nature OR Earth) AND Wind): Large Mana Potion
+* Bottom Right Chest 2 in Workbench Room (2 Academy Small Keys AND Fire AND Ice AND (Nature OR Earth) AND Wind): Large Health Potion
+* Bottom Right Chest 3 in Workbench Room (2 Academy Small Keys AND Fire AND Ice AND (Nature OR Earth) AND Wind): Revive Potion
+
+
+### Aether Temple
+* 1F Chest in Nature Mini-Boss Room (Fire AND Water AND Wind AND Electricity): Small Key
+* 1F Chest South of Nature Mini-Boss (Fire AND Water AND Wind AND Electricity AND Aether): Revive Potion
+* 1F Map Chest (Fire AND Nature AND Water AND Wind AND Electricity AND Heavy Ball AND Ice): Map
+* 2F Scroll on Table before Aether Element Pedestal (no requirements): Scroll 1
+* 2F Chest in Fire Mini-Boss Room (Wind): Small Key
+* 2F Chest in Water Mini-Boss Room (1 Small Key AND Fire AND Earth): Small Key
+* 2F Chest in Earth Mini-Boss Room (1 Small Key AND Fire AND Earth AND Nature AND Wind AND Aether): Small Key
+* 2F Big Chest in Electricity Mini-Boss Room (5 Small Keys AND Fire AND Nature AND Earth AND Wind AND Electricity AND Water AND Aether): Boss Key
+* 3F Chest in Ice Mini-Boss Room (2 Small Keys AND Fire AND Nature AND Earth AND Wind): Small Key
+* 3F Aether Element Pedestal (3 Small Keys AND Fire AND Nature AND Earth AND Wind): Aether Element
+* 3F Chest before Wind Mini-Boss (Fire AND Nature AND Water AND Wind AND Electricity AND Heavy Ball AND Aether): Large Mana Potion
+* 3F Chest in Wind Mini-Boss Room (Fire AND Nature AND Water AND Wind AND Electricity AND Heavy Ball AND Aether): Small Key
+* 4F Scroll on Left Table West of Boss Room (4 Small Keys AND Fire AND Nature AND Earth AND Wind AND Electricity AND Water): Scroll 2
+* 4F Scroll on Right Table West of Boss Room (4 Small Keys AND Fire AND Nature AND Earth AND Wind AND Electricity AND Water): Scroll 3
+* 4F Scroll before Boss Room (5 Small Keys AND Fire AND Nature AND Earth AND Wind AND Electricity AND Water AND Ice): Scroll 4
+* 4F Final Boss (Boss Key AND 5 Small Keys AND Fire AND Nature AND Earth AND Wind AND Electricity AND Water AND Ice): Victory
 
 
 ### Trial of the Fire Element

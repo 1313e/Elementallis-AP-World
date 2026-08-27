@@ -1,3 +1,7 @@
+# Map
+
+![image](./images/Elregir_Map_Marked.png)
+
 # Notes
 
 * Probably skip prologue sequence 1 (and maybe 2 as well), as there are no checks in it.
@@ -9,7 +13,7 @@
 * Helping Rovella save her brother should be removed.
 * Ice block in top Cales should be removed.
 * Elemental gems should always apply, not just when selected.
-* NPC blocking connection Cales Village - South West Cales should be removed, and thus also The Word cutscene in the Chapel.
+* NPC blocking connection Cales Town - Cales Coast (South/West) should be removed, and thus also The Word cutscene in the Chapel.
 * Electricity is very underrepresented in the game due to it being the last element you get before the final gauntlet. Might want to modify some puzzles/roadblocks to require Electricity to give it more purpose.
 * NPC blocking the way directly south of Essedegat Oasis should probably be removed.
 * Tramunt NPCs should stay after obtaining Wind Container, or their entire trade quest including the Heavy Ball should be removed.
@@ -17,65 +21,65 @@
 
 # Connections
 
-* Outer Fageda - Rogentia Village: No requirements
-* Outer Fageda - North Essedegat: No requirements
-* Outer Fageda - The Academy Village: No requirements
-* Outer Fageda - North East Cales: Ice OR Water
-* Outer Fageda - South Tramunt: Wind OR Water
-* Outer Fageda - Inner Fageda: Fire OR Earth OR Water
-* Inner Fageda - Fageda Village: No requirements
-* Inner Fageda - Nature Temple: Fire
-* Inner Fageda - Pre-Mines Rogentia: Fire AND Nature
-* Inner Fageda - Post-Mines Rogentia: Fire AND Nature
-* Outer Fageda - Nature Temple: Water
-* Fageda Village - South Tramunt: Nature
-* Rogentia Village - Pre-Mines Rogentia: No requirements
-* Pre-Mines Rogentia - Post-Mines Rogentia: Rope AND Shield
-* Post-Mines Rogentia - South Tramunt: Wind
-* Post-Mines Rogentia - Fire Temple: No requirements
-* Rogentia Village - West Rogentia: Fire Container
-* South Tramunt - Tramunt Village: Earth
-* South Tramunt - South Draganeu: No requirements
-* South Tramunt - Tramunt Mountains: Heavy Ball
-* East Tramunt - Tramunt Mountains: Wind
+* Fageda Forest (Outer) - Rogentia Village: No requirements
+* Fageda Forest (Outer) - Essedegat (North): No requirements
+* Fageda Forest (Outer) - The Academy Village: No requirements
+* Fageda Forest (Outer) - Cales Coast (North/East): Ice OR Water
+* Fageda Forest (Outer) - Tramunt (South): Wind OR Water
+* Fageda Forest (Outer) - Fageda Forest (Inner): Fire OR Earth OR Water
+* Fageda Forest (Outer) - Nature Temple: Water
+* Fageda Forest (Inner) - Fageda Town: No requirements
+* Fageda Forest (Inner) - Nature Temple: Fire
+* Fageda Forest (Inner) - Rogentia Village: Fire AND Nature
+* Fageda Forest (Inner) - Rogentia Volcano (Post-Mines): Fire AND Nature
+* Fageda Town - Tramunt (South): Nature
+* Rogentia Village - Rogentia Volcano (Pre-Mines): No requirements
+* Rogentia Volcano (Pre-Mines) - Rogentia Volcano (Post-Mines): (Rope AND Shield) OR (Fire AND Wind)
+* Rogentia Volcano (Post-Mines) - Tramunt (South): Wind
+* Rogentia Volcano (Post-Mines) - Fire Temple: No requirements
+* Rogentia Village - Rogentia Volcano (South West): Fire Container
+* Tramunt (South) - Tramunt Refuge: Earth
+* Tramunt (South) - Draganeu (South): No requirements
+* Tramunt (South) - Tramunt Mountains: Heavy Ball
+* Tramunt (East) - Tramunt Mountains: Wind
 * Tramunt Mountains - Wind Temple: Heavy Ball OR Wind
-* Tramunt Village - Tramunt Mountains: Heavy Ball
-* South Draganeu - Draganeu Village: (Fire AND Ice) OR (Fire AND Nature) OR (Nature AND Ice) OR Water
-* South Draganeu - North Vil-laraig: No requirements
-* South Draganeu - East Draganeu: Nature AND Ice
+* Tramunt Refuge - Tramunt Mountains: Heavy Ball
+* Draganeu (South) - Draganeu Village: (Fire AND Ice) OR (Fire AND Nature) OR (Nature AND Ice) OR Water
+* Draganeu (South) - Vil-laraig (North): No requirements
+* Draganeu (South) - Draganeu (East): Nature AND Ice
 * Draganeu Village - Draganeu Mountains: Nature AND Rope
-* Draganeu Village - West Draganeu: Ice
-* Draganeu Mountains - West Draganeu: Ice AND Rope
+* Draganeu Village - Draganeu (West): Ice
+* Draganeu Mountains - Draganeu (West): Ice AND Rope
 * Draganeu Mountains - Ice Temple: Fire AND Nature AND Rope
-* Draganeu Mountains - East Tramunt: Ice
-* Draganeu Mountains - East Draganeu: Fire AND Nature AND Ice AND Rope
-* East Draganeu - Draganeu Village: Fire AND Nature AND Wind
-* East Draganeu - Draganeu Mountains: Ice
-* East Draganeu - Upper Vil-laraig: No requirements
-* North Vil-laraig - Upper Vil-laraig: Water
-* North Vil-laraig - Outer Vil-laraig: Water
-* North Vil-laraig - Vil-laraig Ruins Left: Ice
-* Outer Vil-laraig - Vil-laraig Ruins Left: No requirements
-* Outer Vil-laraig - Vil-laraig Ruins Center: Wind
-* Outer Vil-laraig - North East Cales: No requirements
-* Vil-laraig Ruins Left - Vil-laraig Ruins Center: Wind
-* Vil-laraig Ruins Center - Vil-laraig Ruins Right: Wind AND Earth
-* Vil-laraig Ruins Right - Lower Vil-laraig: Water AND Earth
-* Upper Vil-laraig - Vil-laraig Ruins Center: No requirements
-* Lower Vil-laraig - Vil-laraig Ruins Center: Electricity
+* Draganeu Mountains - Tramunt (East): Ice
+* Draganeu Mountains - Draganeu (East): Fire AND Nature AND Ice AND Rope
+* Draganeu (East) - Draganeu Village: Fire AND Nature AND Wind
+* Draganeu (East) - Draganeu Mountains: Ice
+* Draganeu (East) - Upper Vil-laraig: No requirements
+* Vil-laraig (North) - Upper Vil-laraig: Water
+* Vil-laraig (North) - Vil-laraig (West): Water
+* Vil-laraig (North) - Vil-laraig Ruins (Left): Ice
+* Vil-laraig (West) - Vil-laraig Ruins (Left): No requirements
+* Vil-laraig (West) - Vil-laraig Ruins (Center): Wind
+* Vil-laraig (West) - Cales Coast (North/East): No requirements
+* Vil-laraig Ruins (Left) - Vil-laraig Ruins (Center): Wind
+* Vil-laraig Ruins (Center) - Vil-laraig Ruins (Right): Wind AND Earth
+* Vil-laraig Ruins (Right) - Lower Vil-laraig: Water AND Earth
+* Upper Vil-laraig - Vil-laraig Ruins (Center): No requirements
+* Lower Vil-laraig - Vil-laraig Ruins (Center): Electricity
 * Lower Vil-laraig - Electricity Temple: Fire AND Ice AND Water AND Earth AND Wind
-* North Essedegat - East Essedegat: Water OR Wind
-* North Essedegat - Essedegat Oasis: (Water OR Wind) AND Earth
-* East Essedegat - South West Cales: No requirements
-* East Essedegat - Essedegat Oasis: (Water OR Wind) AND Fire
+* Essedegat (North) - Essedegat (East): Water OR Wind
+* Essedegat (North) - Essedegat Oasis: (Water OR Wind) AND Earth
+* Essedegat (East) - Cales Coast (South/West): No requirements
+* Essedegat (East) - Essedegat Oasis: (Water OR Wind) AND Fire
 * Essedegat Oasis - Essedegat Desert: No requirements
 * Essedegat Desert - Earth Temple: No requirements
-* South West Cales - North East Cales: Water OR Wind
-* South West Cales - Cales Village: No requirements
-* South West Cales - Water Temple: (Fire AND Nature AND Ice) OR Water
-* North East Cales - Cales Village: No requirements
-* The Academy Village - North East Cales: Ice
-* The Academy Village - Outer Vil-laraig: Ice
+* Cales Coast (South/West) - Cales Coast (North/East): Water OR Wind
+* Cales Coast (South/West) - Cales Town: No requirements
+* Cales Coast (South/West) - Water Temple: (Fire AND Nature AND Ice) OR Water
+* Cales Coast (North/East) - Cales Town: No requirements
+* The Academy Village - Cales Coast (North/East): Ice
+* The Academy Village - Vil-laraig (West): Ice
 * The Academy Village - Trial of the Elements: No requirements
 * The Academy Village - The Academy Courtyard: 7 Elemental Containers
 * The Academy Courtyard - The Academy Castle: No requirements
@@ -119,11 +123,11 @@
 * Sword Upgrade 2 (Sword Upgrade 1 requirements AND 3 Elementadium Ore AND 399 coins)
 * Armor Upgrade 1 (Fire Container AND 2 Elementadium Ore AND 99 coins)
 * Armor Upgrade 2 (Armor Upgrade 1 requirements AND 3 Elementadium Ore AND 199 coins)
-
-
-### Pre-Mines Rogentia
-
 * Chest near Graveyard (no requirements): 10 coins
+
+
+### Rogentia Volcano (Pre-Mines)
+
 * Left Chest inside Cave North of Fire Slug Farm (no requirements): 10 coins
 * Right Chest inside Cave North of Fire Slug Farm (no requirements): Medium Health Potion
 * Mana Shard above Cave North of Fire Slug Farm (Nature OR Wind)
@@ -135,7 +139,7 @@
 * Chest in Cave below Bridge (Fire OR (Fire Container AND Rope)): Heart Piece
 
 
-### Post-Mines Rogentia
+### Rogentia Volcano (Post-Mines)
 
 * Mana Shard through Dark Cave East (Fire)
 * Chest in Dark Cave East (Fire): 10 coins
@@ -164,7 +168,7 @@
 * Fire Container Pedestal (Boss Key AND Fire): Fire Container
 
 
-### West Rogentia
+### Rogentia Volcano (South West)
 
 * Chest in Cave North of Painter (no requirements): Mana Shard
 * Journal Page near Fire Slug Farm (no requirements): Page 2
@@ -172,24 +176,24 @@
 
 ## Fageda
 
-### Outer Fageda
+### Fageda Forest (Outer)
 
 * Chest behind White Flower (no requirements): 5 coins
 * Bestiary from Xan (no requirements)
 * Chest inside Burning House (Water): Wallet
-* Essedegat Obelisk (Fire OR (North Essedegat requirements AND Nature))
-* Chest near Essedegat Obelisk (Fire OR (North Essedegat requirements AND Nature)): 20 coins
+* Essedegat Obelisk (Fire OR (Essedegat (North) requirements AND Nature))
+* Chest near Essedegat Obelisk (Fire OR (Essedegat (North) requirements AND Nature)): 20 coins
 * Chest South near Boulders (no requirements): 5 coins
 * Chest Secret Path near Entrance to Cales from The Academy (no requirements): 10 coins
 * Chest near Thorn Field (Fire): Medium Health Potion
 * Journal Page inside Pit near Amalric's House (Fire): Page 15
-* Bottom Chest inside Pit near Amalric's House (Fire OR (Inner Fageda requirements AND Water)): Heart Piece
-* Top Chest inside Pit near Amalric's House ((Fire OR (Inner Fageda requirements AND Water)) AND Wind): Mana Shard
+* Bottom Chest inside Pit near Amalric's House (Fire OR (Fageda Forest (Inner) requirements AND Water)): Heart Piece
+* Top Chest inside Pit near Amalric's House ((Fire OR (Fageda Forest (Inner) requirements AND Water)) AND Wind): Mana Shard
 * Chest on Ledge near Path to Village (Nature): 20 coins
 * Heart Piece North of Nature Temple (Water)
 
 
-### Inner Fageda
+### Fageda Forest (Inner)
 
 * Heart Piece inside Bush Circle (Fire)
 * Rogentia Obelisk (Fire)
@@ -206,7 +210,7 @@
 * Elementadium Ore near L-shaped Ledge (Ice AND (Water OR Fire OR Earth))
 
 
-### Fageda Village
+### Fageda Town
 
 * Fageda Shop Left Table Item 1 (159 coins): Sewing Kit
 * Fageda Shop Left Table Item 2 (159 coins): Mana Shard
@@ -240,23 +244,23 @@
 
 ## Tramunt
 
-* Heart Piece South behind Tree (Outer Fageda requirements)
+* Heart Piece South behind Tree (Fageda Forest (Outer) requirements)
 * Heart Piece Mountain Top with 2 Pillars (Nature)
 
 
-### South Tramunt
-* Chest near Path to Fageda Village (no requirements): 20 coins
+### Tramunt (South)
+* Chest near Path to Fageda Town (no requirements): 20 coins
 * Chest West in Rogentia (no requirements): Wallet
 * Tramunt Obelisk (Wind)
 * Heart Piece in Ruined Building (Earth)
 
 
-### East Tramunt
+### Tramunt (East)
 * Chest East of Mountain Top with 2 Pillars (Fire AND Rope): Agate Mineral
-* Chest near Entrance to West Draganeu (Fire AND Rope): 20 coins
+* Chest near Entrance to Draganeu (West) (Fire AND Rope): 20 coins
 
 
-### Tramunt Village
+### Tramunt Refuge
 * Heart Piece on South East ledge (Rope AND Nature)
 * Mana Shard on South West ledge (Rope AND Wind AND Electricity)
 * Mana Shard in House West (Earth)
@@ -313,8 +317,8 @@
 * Chest in Cave North of Village (Fire AND Nature AND ((Draganeu Village requirements AND Ice) OR (Draganeu Mountains requirements AND Rope))): Topaz Mineral
 
 
-### South Draganeu
-* Draganeu Obelisk (North Vil-laraig requirements)
+### Draganeu (South)
+* Draganeu Obelisk (Vil-laraig (North) requirements)
 * Chest on Ledge near Entrance to Vil-laraig (Nature): 10 coins
 * Chest on Ledge near Path to Vil-laraig (Nature): 10 coins
 * Chest North of Draganeu Obelisk (no requirements): Medium Health Potion
@@ -334,14 +338,14 @@
 * Right Chest in House West (Ice Container): 10 coins
 
 
-### West Draganeu
+### Draganeu (West)
 * Journal Page at Camp (Fire AND Ice): Page 7
 * Elementadium Ore in Cave below Bridge (Ice) 
 
 
-### East Draganeu
-* Heart Piece East of Village (Nature AND ((Fire AND Wind) OR Draganeu Village requirements OR (South Draganeu requirements AND (Fire OR Ice))))
-* Mana Shard East of Village (Nature AND Wind AND (Fire OR Draganeu Village requirements OR (South Draganeu requirements AND (Fire OR Ice))))
+### Draganeu (East)
+* Heart Piece East of Village (Nature AND ((Fire AND Wind) OR Draganeu Village requirements OR (Draganeu (South) requirements AND (Fire OR Ice))))
+* Mana Shard East of Village (Nature AND Wind AND (Fire OR Draganeu Village requirements OR (Draganeu (South) requirements AND (Fire OR Ice))))
 * Map of Dracaneu from Xan (60 coins AND Ice)
 * Elementadium Ore in Cave North East (Fire And Ice AND Earth)
 * Chest on Ledge near River (Fire AND Nature): Wallet
@@ -375,7 +379,7 @@
 
 ## Essedegat
 
-### North Essedegat
+### Essedegat (North)
 
 * Left Chest in Lower North Cave (no requirements): Sewing Kit
 * Right Chest inside Lower North Cave (no requirements): Small Health Potion
@@ -384,7 +388,7 @@
 * Elementadium Ore inside Upper North Cave (Ice)
 
 
-### East Essedegat
+### Essedegat (East)
 
 * Chest on Cross Ledge (Earth): 20 coins
 * Chest on Ledge near Path to Village ((Water OR Wind) AND Nature): 20 coins
@@ -441,7 +445,7 @@
 
 ## Cales
 
-### North East Cales
+### Cales Coast (North/East)
 * Chest on Island North (no requirements): 5 coins
 * Chest on Ledge North East (Nature): 20 coins
 * Heart Piece outside North East Caves (Ice AND Water)
@@ -452,17 +456,17 @@
 * Heart Piece East of Water Temple (Water AND Earth AND Wind)
 
 
-### South West Cales
+### Cales Coast (South/West)
 * Map of Cales from Xan (80 coins)
 * Chest in Cave West (Ice): Large Attack Potion
 * Chest through Cave North West (Shield AND Water AND Earth): Iron Mineral
 * Chest in Pit below Statue (Fire AND (Ice OR Water OR Wind)): Mana Shard
 * Chest near Ship Wreck (no requirements): Wallet
-* First Chest in Cave South of Cales Village (Nature AND Ice AND Water): 10 coins
+* First Chest in Cave South of Cales Town (Nature AND Ice AND Water): 10 coins
 * Chest in Cave South West near Shipwreck (Water): Heart Piece
 
 
-### Cales Village
+### Cales Town
 * Journal Page at North Camp (no requirements): Page 10
 * Chest on Ledge (Fire): Pin Map Markers
 * Cales Shop Left Table Item 1 (249 coins): Heart Piece
@@ -505,18 +509,18 @@ Global requirements: Nature
 
 ## Vil-laraig
 
-### North Vil-laraig
+### Vil-laraig (North)
 * Elementadium Ore in Cave North West (Ice AND Earth)
 * Chest on Ledge North West (Nature AND Electricity): 100 coins
 * Heart Piece on Ledge West of Upper Vil-laraig (Fire AND Wind AND Nature)
-* Vil-laraig Obelisk (Water)
 
 
-### Outer Vil-laraig
+### Vil-laraig (West)
 * Chest South across River (Water): 40 coins
 
 
 ### Upper Vil-laraig
+* Vil-laraig Obelisk (Water)
 * Mana Shard on Top of House (no requirements)
 * Heart Piece on Top of House (no requirements)
 * Vil-laraig Shop Bottom Floor Left Table 1 Item 1 (70 coins): Large Health Potion
@@ -559,19 +563,19 @@ Global requirements: Nature
 * VIP Pass from Foreman (Electricity Container): VIP Pass
 
 
-### Vil-laraig Ruins Left
+### Vil-laraig Ruins (Left)
 * Chest in Burning House (Water): Wallet
 * Chest in House West (Ice OR Earth): 20 coins
 * Chest behind Fence North West (Ice): 20 coins
 * Chest in House Center (no requirements): Skull Map Markers
 
 
-### Vil-laraig Ruins Center
+### Vil-laraig Ruins (Center)
 * Chest in House South of Lower Vil-laraig (no requirements): 10 coins 
-* Chest in House South East of Lower Vil-lararig (no requirements): 40 coins
+* Chest in House South East of Lower Vil-laraig (no requirements): 40 coins
 
 
-### Vil-laraig Ruins Right
+### Vil-laraig Ruins (Right)
 * Journal Page at Camp in House (no requirements): Page 8
 
 
@@ -595,8 +599,8 @@ Global requirements: Ice AND Earth AND Wind
 
 
 ## The Academy
-* Journal Page at Camp North of Castle (North Vil-laraig requirements AND Ice AND Wind AND Earth AND Electricity): Page 1
-* Chest North of Camp (North Vil-laraig requirements AND Water): 100 coins
+* Journal Page at Camp North of Castle (Vil-laraig (North) requirements AND Ice AND Wind AND Earth AND Electricity): Page 1
+* Chest North of Camp (Vil-laraig (North) requirements AND Water): 100 coins
 
 
 ### The Academy Village

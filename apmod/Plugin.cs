@@ -1,7 +1,10 @@
-﻿using BepInEx;
+﻿using System.Linq;
+using System.Reflection;
+using BepInEx;
 using BepInEx.Logging;
 using ElementallisAP.Archipelago;
 using ElementallisAP.Utils;
+using HarmonyLib;
 using UnityEngine;
 
 namespace ElementallisAP;
@@ -18,9 +21,23 @@ public class Plugin : BaseUnityPlugin
     public static ManualLogSource BepinLogger;
     public static ArchipelagoClient ArchipelagoClient;
 
+    /// <summary>
+    /// List of all scenes in Elementallis that indicate the title screen.
+    /// </summary>
+    private static readonly string[] TitleScreenScenes = ["", "TitleScreen"];
+
+    /// <summary>
+    /// Whether the effects and changes of the APMod should be applied.
+    /// </summary>
+    public static bool ApplyMod()
+    {
+        return ArchipelagoClient.Authenticated;
+    }
+
     private void Awake()
     {
         // Plugin startup logic
+        Harmony.CreateAndPatchAll(Assembly.GetExecutingAssembly());
         BepinLogger = Logger;
         ArchipelagoClient = new ArchipelagoClient();
         ArchipelagoConsole.Awake();
@@ -30,6 +47,8 @@ public class Plugin : BaseUnityPlugin
 
     private void OnGUI()
     {
+        if (!ArchipelagoClient.Authenticated && !TitleScreenScenes.Contains(GameManager.instance.activeScene)) return;
+        
         // show the mod is currently loaded in the corner
         GUI.Label(new Rect(16, 16, 300, 20), ModDisplayInfo);
         ArchipelagoConsole.OnGUI();
@@ -39,17 +58,17 @@ public class Plugin : BaseUnityPlugin
         if (ArchipelagoClient.Authenticated)
         {
             // if your game doesn't usually show the cursor this line may be necessary
-            Cursor.visible = false;
-            Cursor.lockState = CursorLockMode.Locked;
+            UnityEngine.Cursor.visible = false;
+            UnityEngine.Cursor.lockState = CursorLockMode.Locked;
 
             statusMessage = " Status: Connected";
             GUI.Label(new Rect(16, 50, 300, 20), APDisplayInfo + statusMessage);
         }
-        else
+        else if (TitleScreenScenes.Contains(GameManager.instance.activeScene))
         {
             // if your game doesn't usually show the cursor this line may be necessary
-            Cursor.visible = true;
-            Cursor.lockState = CursorLockMode.Confined;
+            UnityEngine.Cursor.visible = true;
+            UnityEngine.Cursor.lockState = CursorLockMode.Confined;
 
             statusMessage = " Status: Disconnected";
             GUI.Label(new Rect(16, 50, 300, 20), APDisplayInfo + statusMessage);

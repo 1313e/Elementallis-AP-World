@@ -3,6 +3,7 @@ using System.Reflection;
 using BepInEx;
 using BepInEx.Logging;
 using ElementallisAP.Archipelago;
+using ElementallisAP.SceneEdits;
 using ElementallisAP.Utils;
 using HarmonyLib;
 using UnityEngine;
@@ -38,6 +39,7 @@ public class Plugin : BaseUnityPlugin
     {
         // Plugin startup logic
         Harmony.CreateAndPatchAll(Assembly.GetExecutingAssembly());
+        SceneEditManager.Initialize();
         BepinLogger = Logger;
         ArchipelagoClient = new ArchipelagoClient();
         ArchipelagoConsole.Awake();

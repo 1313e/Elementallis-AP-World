@@ -1,11 +1,14 @@
-﻿using UnityEngine;
+﻿using ElementallisAP.Enums;
+using ElementallisAP.Models;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace ElementallisAP.SceneEdits;
 
 internal class BeachAreaEdit : SceneEditBase
 {
-    public override string SceneName => "BeachArea";
+    public override ScenesEnum SceneName => ScenesEnum.BeachArea;
+    public override LocationData[] APLocations => [];
     public override void Apply(Scene scene)
     {
         // Destroy the ice block in the North of Cales Coast

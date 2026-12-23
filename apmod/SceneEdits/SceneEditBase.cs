@@ -1,4 +1,7 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using ElementallisAP.Enums;
+using ElementallisAP.Models;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace ElementallisAP.SceneEdits;
@@ -8,7 +11,12 @@ internal abstract class SceneEditBase
     /// <summary>
     /// The name of the scene in Unity's <see cref="SceneManager"/> this edit applies to.
     /// </summary>
-    public abstract string SceneName { get;  }
+    public abstract ScenesEnum SceneName { get;  }
+    
+    /// <summary>
+    /// List of AP locations in this scene.
+    /// </summary>
+    public abstract LocationData[] APLocations { get;  }
     
     /// <summary>
     /// Applies the edits required for this scene.

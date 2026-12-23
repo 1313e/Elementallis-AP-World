@@ -171,4 +171,19 @@ public class ArchipelagoClient
         Plugin.BepinLogger.LogError($"Connection to Archipelago lost: {reason}");
         Disconnect();
     }
+
+    public static void SendLocation(long apLocationId)
+    {
+        // TODO: Implement this
+    }
+    
+    /// <summary>
+    /// Retrieves the text to use for an AP location.
+    /// </summary>
+    /// <param name="apLocationId">The ID of the AP location to retrieve the location text for.</param>
+    /// <returns></returns>
+    public static string GetLocationText(long apLocationId)
+    {
+        return $"You found an AP Item! (Location {apLocationId})";  // TODO: Replace with actual scouted locations later
+    }
 }

@@ -12,7 +12,7 @@ internal static class TranspilerHelper
     /// <remarks>
     /// If the APMod is applied, this replaces the vanilla check "gem is equipped" with "owns gem".
     /// </remarks>
-    /// <param name="gemId">The ID of the gem item to check</param>
+    /// <param name="gemId">The ID of the gem item to check.</param>
     public static bool CheckGemCondition(int gemId)
     {
         // If the mod is currently enabled, we solely check if the player has the gem, not whether it is equipped
@@ -30,8 +30,8 @@ internal static class TranspilerHelper
     /// Replaces the gem item check for gem with given `gemId` in the provided `instructions` to use.
     /// <see cref="CheckGemCondition"/> instead.
     /// </summary>
-    /// <param name="instructions">The IL instructions of the method to patch</param>
-    /// <param name="gemId">The ID of the gem item to check for</param>
+    /// <param name="instructions">The IL instructions of the method to patch.</param>
+    /// <param name="gemId">The ID of the gem item to check for.</param>
     /// <returns>The modified instructions</returns>
     public static IEnumerable<CodeInstruction> ReplaceGemChecks(IEnumerable<CodeInstruction> instructions, int gemId)
     {

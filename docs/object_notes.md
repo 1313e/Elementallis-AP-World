@@ -52,8 +52,8 @@
   - Each chest (named `INT_Chest`) on a map scene has three components; `Chest`; `Interactable`; and `Deactivable`.
   - Under the `Chest` component, the `opened` attribute determines if it is collected.
   - The contents of a chest can be set in multiple ways:
-    - Setting `itemLoot` to an instance of `Loot` allows items of those types to be obtained from the chest.
-    - Setting `itemPickUp` to an instance of `ItemPickUp` (which in itself points to an instance of `Item` under attribute `item`) allows an item to be obtained from the chest that goes into your inventory, like potions.
+    - Setting `itemLoot` to an instance of `Loot` allows items of those types to be obtained from the chest. Seems to be used for items that are unique.
+    - Setting `itemPickUp` to an instance of `ItemPickUp` (which in itself points to an instance of `Item` under attribute `item`) allows an item to be obtained from the chest. Seems to be used for non-unique items, like potions.
     - The `lootObject` attribute holds the actual `PU` object associated with the item contents of the chest. What this object is depends on which of the other two attributes above is filled:
       - For `itemLoot`, this would be the same object type as would appear in the overworld. This then holds the actual item, which is the same object as under the `itemLoot` attribute.
       - For `itemPickUp`, it is quite similar as for `itemLoot`, but now pointing to an `ItemPickUp` instance.

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace ElementallisAP.SceneEdits;
@@ -9,6 +10,11 @@ internal abstract class SceneEditBase
     /// The name of the scene in Unity's <see cref="SceneManager"/> this edit applies to.
     /// </summary>
     public abstract string SceneName { get;  }
+    
+    /// <summary>
+    /// List of chest indexes in this scene that are AP locations.
+    /// </summary>
+    public abstract int[] APChestIndexes { get;  }
     
     /// <summary>
     /// Applies the edits required for this scene.

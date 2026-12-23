@@ -171,4 +171,9 @@ public class ArchipelagoClient
         Plugin.BepinLogger.LogError($"Connection to Archipelago lost: {reason}");
         Disconnect();
     }
+
+    public static void SendLocation(long apLocationId)
+    {
+        // TODO: Implement this
+    }
 }

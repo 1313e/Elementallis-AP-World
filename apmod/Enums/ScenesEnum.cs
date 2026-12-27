@@ -9,4 +9,5 @@ public enum ScenesEnum
     BeachArea = 1,
     DesertArea,
     ForestArea,
+    NatureTemple,
 }

@@ -1,4 +1,9 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Archipelago.MultiClient.Net;
+using Archipelago.MultiClient.Net.Models;
+using ElementallisAP.Models;
 using Newtonsoft.Json;
 
 namespace ElementallisAP.Archipelago;
@@ -7,26 +12,24 @@ public class ArchipelagoData
 {
     public string Uri;
     public string SlotName;
+    public int SlotId;
     public string Password;
-    public int Index;
+    public int ReceivedItemIndex;
 
-    public List<long> CheckedLocations;
+    public HashSet<long> CheckedLocations;
 
-    /// <summary>
-    /// seed for this archipelago data. Can be used when loading a file to verify the session the player is trying to
-    /// load is valid to the room it's connecting to.
-    /// </summary>
-    private string seed;
+    public Dictionary<string, object> SlotData;
 
-    private Dictionary<string, object> slotData;
+    public Dictionary<long, ScoutedLocationData> ScoutedLocations;
 
-    public bool NeedSlotData => slotData == null;
+    public bool NeedSlotData => SlotData == null;
 
     public ArchipelagoData()
     {
         Uri = "localhost";
         SlotName = "Player1";
         CheckedLocations = new();
+        ScoutedLocations = new();
     }
 
     public ArchipelagoData(string uri, string slotName, string password)
@@ -35,17 +38,30 @@ public class ArchipelagoData
         SlotName = slotName;
         Password = password;
         CheckedLocations = new();
+        ScoutedLocations = new();
     }
 
     /// <summary>
-    /// assigns the slot data and seed to our data handler. any necessary setup using this data can be done here.
+    /// Set up the AP data using the given `session`.
     /// </summary>
+    /// <param name="session">The current session</param>
     /// <param name="roomSlotData">slot data of your slot from the room</param>
-    /// <param name="roomSeed">seed name of this session</param>
-    public void SetupSession(Dictionary<string, object> roomSlotData, string roomSeed)
+    public void SetupSession(ArchipelagoSession session, Dictionary<string, object> roomSlotData)
     {
-        slotData = roomSlotData;
-        seed = roomSeed;
+        // Store all the data we need from this session
+        SlotId = session.ConnectionInfo.Slot;
+        SlotData = roomSlotData;
+    }
+
+    /// <summary>
+    /// Loads the given AP `saveData` from a save file into this data object.
+    /// </summary>
+    /// <param name="saveData">The <see cref="ArchipelagoSaveData"/> to load.</param>
+    public void LoadFromSave(ArchipelagoSaveData saveData)
+    {
+        CheckedLocations = new HashSet<long>(saveData.checkedLocations);
+        ScoutedLocations = saveData.scoutedLocations;
+        ReceivedItemIndex = saveData.receivedItemIndex;
     }
 
     /// <summary>

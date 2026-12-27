@@ -1,12 +1,13 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using Archipelago.MultiClient.Net;
 using Archipelago.MultiClient.Net.BounceFeatures.DeathLink;
 using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.Helpers;
-using Archipelago.MultiClient.Net.MessageLog.Messages;
 using Archipelago.MultiClient.Net.Packets;
+using ElementallisAP.Models;
 using ElementallisAP.Utils;
 
 namespace ElementallisAP.Archipelago;
@@ -93,22 +94,18 @@ public class ArchipelagoClient
         {
             var success = (LoginSuccessful)result;
 
-            ServerData.SetupSession(success.SlotData, session.RoomState.Seed);
+            ServerData.SetupSession(session, success.SlotData);
             Authenticated = true;
 
             DeathLinkHandler = new(session.CreateDeathLinkService(), ServerData.SlotName);
             session.Locations.CompleteLocationChecksAsync(ServerData.CheckedLocations.ToArray());
             outText = $"Successfully connected to {ServerData.Uri} as {ServerData.SlotName}!";
-
-            ArchipelagoConsole.LogMessage(outText);
         }
         else
         {
             var failure = (LoginFailure)result;
             outText = $"Failed to connect to {ServerData.Uri} as {ServerData.SlotName}.";
             outText = failure.Errors.Aggregate(outText, (current, error) => current + $"\n    {error}");
-
-            Plugin.BepinLogger.LogError(outText);
 
             Authenticated = false;
             Disconnect();
@@ -129,7 +126,7 @@ public class ArchipelagoClient
         Authenticated = false;
     }
 
-    public void SendMessage(string message)
+    public void SendConsoleMessage(string message)
     {
         session.Socket.SendPacketAsync(new SayPacket { Text = message });
     }
@@ -142,9 +139,9 @@ public class ArchipelagoClient
     {
         var receivedItem = helper.DequeueItem();
 
-        if (helper.Index <= ServerData.Index) return;
+        if (helper.Index <= ServerData.ReceivedItemIndex) return;
 
-        ServerData.Index++;
+        ServerData.ReceivedItemIndex++;
 
         // TODO reward the item here
         // if items can be received while in an invalid state for actually handling them, they can be placed in a local
@@ -171,19 +168,84 @@ public class ArchipelagoClient
         Plugin.BepinLogger.LogError($"Connection to Archipelago lost: {reason}");
         Disconnect();
     }
-
-    public static void SendLocation(long apLocationId)
+    
+    /// <summary>
+    /// Asynchronously scouts all locations that are available in this world.
+    /// </summary>
+    /// <param name="onComplete">Callback to invoke if location scouts finish successfully.</param>
+    public async void ScoutLocationsAsync(Action onComplete = null)
     {
-        // TODO: Implement this
+        try
+        {
+            // If we are not authenticated, we cannot scout locations
+            if (!Authenticated) return;
+        
+            // If we have already scouted locations, no point doing it again
+            if (ServerData.ScoutedLocations.Count > 0) return;
+            
+            // Eagerly scout all registered locations in this seed
+            var scoutedLocations = await session.Locations.ScoutLocationsAsync(false, session.Locations.AllLocations.ToArray());
+        
+            // Process them
+            var scoutedLocationData = new Dictionary<long, ScoutedLocationData>();
+            foreach (var scoutedLocation in scoutedLocations)
+            {
+                scoutedLocationData[scoutedLocation.Key] = new ScoutedLocationData
+                {
+                    playerId = scoutedLocation.Value.Player.Slot,
+                    playerName = scoutedLocation.Value.Player.Name,
+                    itemName = scoutedLocation.Value.ItemDisplayName,
+                    itemFlags = scoutedLocation.Value.Flags,
+                };
+            }
+            ServerData.ScoutedLocations = scoutedLocationData;
+            
+            // If a completion callback was defined, invoke it
+            onComplete?.Invoke();
+        }
+        catch (Exception e)
+        {
+            Plugin.BepinLogger.LogError("[ScoutLocationsAsync] " + e);
+        }
+    }
+
+    /// <summary>
+    /// Sends the AP location with the given `apLocationId` to the multiworld.
+    /// </summary>
+    /// <param name="apLocationId">The ID of the location to send.</param>
+    public void SendLocation(long apLocationId)
+    {
+        ServerData.CheckedLocations.Add(apLocationId);
+        if (Authenticated)
+        {
+            session.Locations.CompleteLocationChecksAsync(apLocationId);
+        }
+    }
+
+    /// <summary>
+    /// Sends all currently checked AP locations to the multiworld.
+    /// </summary>
+    public void SendAllLocations()
+    {
+        if (Authenticated)
+        {
+            session.Locations.CompleteLocationChecksAsync(ServerData.CheckedLocations.ToArray());
+        }
     }
     
     /// <summary>
     /// Retrieves the text to use for an AP location.
     /// </summary>
     /// <param name="apLocationId">The ID of the AP location to retrieve the location text for.</param>
-    /// <returns></returns>
-    public static string GetLocationText(long apLocationId)
+    /// <returns>The text to display for this location.</returns>
+    public string GetLocationText(long apLocationId)
     {
-        return $"You found an AP Item! (Location {apLocationId})";  // TODO: Replace with actual scouted locations later
+        // If for whatever reason this AP location ID does not exist, use a generic fallback message
+        if (!ServerData.ScoutedLocations.TryGetValue(apLocationId, out var scoutedItem))
+            return $"You found an AP Item! (Location {apLocationId})";
+        
+        // Get player plus item name, and return it as a formatted string
+        var playerName = scoutedItem.playerId == ServerData.SlotId ? "your" : $"{scoutedItem.playerName}'s";
+        return $"You found {playerName} {scoutedItem.itemName}!";
     }
 }

@@ -1,5 +1,4 @@
 ﻿using System;
-using ElementallisAP.Archipelago;
 using ElementallisAP.Enums;
 using ElementallisAP.SceneEdits;
 using HarmonyLib;
@@ -14,7 +13,7 @@ internal class ChestPatch
     /// <summary>
     /// The icon to use whenever an AP item is picked up.
     /// </summary>
-    private static Sprite apIcon = System.Array.Find(Resources.FindObjectsOfTypeAll<Sprite>(), s => s.name == "heartpiece_animated_0");  // TODO: Replace with an actual AP icon later
+    private static Sprite apIcon = Array.Find(Resources.FindObjectsOfTypeAll<Sprite>(), s => s.name == "heartpiece_animated_0");  // TODO: Replace with an actual AP icon later
     
     /// <summary>
     /// Replaces the reward in a chest with sending an AP location instead, if this chest is marked as an AP location.
@@ -28,13 +27,13 @@ internal class ChestPatch
         if (!Plugin.ApplyMod()) return true;
         
         // Check if this chest is an AP location and return immediately if not
-        var apLocationKey = SceneEditManager.GetLocationKey(
-            Enum.Parse<ScenesEnum>(SceneManager.GetActiveScene().name), LocationTypesEnum.Chest, __instance.index);
+        if (!Enum.TryParse<ScenesEnum>(SceneManager.GetActiveScene().name, out var sceneName)) return true;
+        var apLocationKey = SceneEditManager.GetLocationKey(sceneName, LocationTypesEnum.Chest, __instance.index);
         if (!SceneEditManager.APLocations.TryGetValue(apLocationKey, out var apLocationId)) return true;
         
         // Send the location check to the Archipelago server
-        Plugin.BepinLogger.LogInfo($"[AP Check] Opened randomized chest '{apLocationKey}' -> Sending location ID {apLocationId}");
-        ArchipelagoClient.SendLocation(apLocationId);
+        Plugin.BepinLogger.LogInfo($"[ChestPatch] Opened randomized chest '{apLocationKey}' -> Sending location ID {apLocationId}");
+        Plugin.ArchipelagoClient.SendLocation(apLocationId);
         
         // Queue the chest open animation (mimics Chest.SpawnLootAndTriggerMessage)
         __instance.animator.enabled = true;

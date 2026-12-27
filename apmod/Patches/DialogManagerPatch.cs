@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using ElementallisAP.Archipelago;
 using HarmonyLib;
 
 namespace ElementallisAP.Patches;
@@ -36,7 +35,7 @@ internal class DialogManagerPatch
         // Try parsing the given id to an AP location ID and return its location text
         if (long.TryParse(id, out var apLocationId))
         {
-            __result = [ArchipelagoClient.GetLocationText(apLocationId)];
+            __result = [Plugin.ArchipelagoClient.GetLocationText(apLocationId)];
             return false;
         }
         

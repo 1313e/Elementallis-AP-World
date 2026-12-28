@@ -18,7 +18,7 @@ public class ArchipelagoData
 
     public HashSet<long> CheckedLocations;
 
-    public Dictionary<string, object> SlotData;
+    public ArchipelagoSlotData SlotData;
 
     public Dictionary<long, ScoutedLocationData> ScoutedLocations;
 
@@ -26,7 +26,7 @@ public class ArchipelagoData
 
     public ArchipelagoData()
     {
-        Uri = "localhost";
+        Uri = "localhost:38281";
         SlotName = "Player1";
         CheckedLocations = new();
         ScoutedLocations = new();
@@ -42,7 +42,7 @@ public class ArchipelagoData
     }
 
     /// <summary>
-    /// Set up the AP data using the given `session`.
+    /// Set up the AP data using the given <paramref name="session"/>.
     /// </summary>
     /// <param name="session">The current session</param>
     /// <param name="roomSlotData">slot data of your slot from the room</param>
@@ -50,11 +50,14 @@ public class ArchipelagoData
     {
         // Store all the data we need from this session
         SlotId = session.ConnectionInfo.Slot;
-        SlotData = roomSlotData;
+        SlotData = new ArchipelagoSlotData
+        {
+            outputId=roomSlotData["outputId"].ToString(),
+        };
     }
 
     /// <summary>
-    /// Loads the given AP `saveData` from a save file into this data object.
+    /// Loads the given AP <paramref name="saveData"/> from a save file into this data object.
     /// </summary>
     /// <param name="saveData">The <see cref="ArchipelagoSaveData"/> to load.</param>
     public void LoadFromSave(ArchipelagoSaveData saveData)
@@ -62,6 +65,13 @@ public class ArchipelagoData
         CheckedLocations = new HashSet<long>(saveData.checkedLocations);
         ScoutedLocations = saveData.scoutedLocations;
         ReceivedItemIndex = saveData.receivedItemIndex;
+    }
+
+    public void ClearSave()
+    {
+        CheckedLocations = new();
+        ScoutedLocations = new();
+        ReceivedItemIndex = 0;
     }
 
     /// <summary>

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using ElementallisAP.Enums;
+using ElementallisAP.Models;
 using UnityEngine.SceneManagement;
 
 namespace ElementallisAP.SceneEdits;
@@ -17,24 +18,11 @@ internal static class SceneEditManager
     /// <summary>
     /// Dict holding all AP locations.
     /// </summary>
-    public static readonly Dictionary<string, long> APLocations = new();
+    public static readonly Dictionary<ScenesEnum, Dictionary<LocationData, long>> APLocations = new();
 
     /// <summary>
-    /// Gets the key in <see cref="APLocations"/> used for a location with the given `locationData` in the Unity
-    /// <see cref="Scene"/> with the provided `sceneName`.
-    /// </summary>
-    /// <param name="sceneName">The name of the Unity <see cref="Scene"/> containing the location.</param>
-    /// <param name="locationType">The type of the location.</param>
-    /// <param name="index">Optionally the index of this location in this scene.</param>
-    /// <returns>The unique key for this location.</returns>
-    public static string GetLocationKey(ScenesEnum sceneName, LocationTypesEnum locationType, int index = 0)
-    {
-        return $"{sceneName.ToString()}_{locationType.ToString()}_{index}";
-    }
-
-    /// <summary>
-    /// Gets the ID in <see cref="APLocations"/> used for a location with the given `locationData` in the Unity
-    /// <see cref="Scene"/> with the provided `sceneName`.
+    /// Gets the ID in <see cref="APLocations"/> used for a location with the given <paramref name="locationType"/> and
+    /// <paramref name="index"/> in the Unity <see cref="Scene"/> with the provided <paramref name="sceneName"/>.
     /// </summary>
     /// <param name="sceneName">The name of the Unity <see cref="Scene"/> containing the location.</param>
     /// <param name="locationType">The type of the location.</param>
@@ -64,12 +52,12 @@ internal static class SceneEditManager
             SceneEdits[sceneEdit.SceneName] = sceneEdit;
             
             // Retrieve all AP locations from this SceneEdit and store them as well
+            var sceneLocations = new Dictionary<LocationData, long>();
             foreach (var locationData in sceneEdit.APLocations)
             {
-                APLocations[GetLocationKey(
-                    sceneEdit.SceneName, locationData.LocationType, locationData.Index)
-                ] = GetLocationId(sceneEdit.SceneName, locationData.LocationType, locationData.Index);
+                sceneLocations[locationData] = GetLocationId(sceneEdit.SceneName, locationData.LocationType, locationData.Index);
             }
+            APLocations[sceneEdit.SceneName] = sceneLocations;
         }
         
         // Register the OnSceneLoaded method to Unity's SceneManager to apply edits after game finishes loading scenes

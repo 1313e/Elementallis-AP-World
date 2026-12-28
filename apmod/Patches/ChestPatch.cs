@@ -1,5 +1,6 @@
 ﻿using System;
 using ElementallisAP.Enums;
+using ElementallisAP.Models;
 using ElementallisAP.SceneEdits;
 using HarmonyLib;
 using UnityEngine;
@@ -28,11 +29,11 @@ internal class ChestPatch
         
         // Check if this chest is an AP location and return immediately if not
         if (!Enum.TryParse<ScenesEnum>(SceneManager.GetActiveScene().name, out var sceneName)) return true;
-        var apLocationKey = SceneEditManager.GetLocationKey(sceneName, LocationTypesEnum.Chest, __instance.index);
-        if (!SceneEditManager.APLocations.TryGetValue(apLocationKey, out var apLocationId)) return true;
+        if (!SceneEditManager.APLocations.TryGetValue(sceneName, out var sceneLocations)) return true;
+        if (!sceneLocations.TryGetValue(new LocationData(LocationTypesEnum.Chest, __instance.index), out var apLocationId)) return true;
         
         // Send the location check to the Archipelago server
-        Plugin.BepinLogger.LogInfo($"[ChestPatch] Opened randomized chest '{apLocationKey}' -> Sending location ID {apLocationId}");
+        Plugin.BepinLogger.LogInfo($"[ChestPatch] Opened randomized chest '{sceneName}:{__instance.index}' -> Sending location ID {apLocationId}");
         Plugin.ArchipelagoClient.SendLocation(apLocationId);
         
         // Queue the chest open animation (mimics Chest.SpawnLootAndTriggerMessage)

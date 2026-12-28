@@ -1,20 +1,20 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading;
 using Archipelago.MultiClient.Net;
 using Archipelago.MultiClient.Net.BounceFeatures.DeathLink;
 using Archipelago.MultiClient.Net.Enums;
-using Archipelago.MultiClient.Net.Helpers;
+using Archipelago.MultiClient.Net.Models;
 using Archipelago.MultiClient.Net.Packets;
 using ElementallisAP.Models;
-using ElementallisAP.Utils;
 
 namespace ElementallisAP.Archipelago;
 
 public class ArchipelagoClient
 {
-    public const string APVersion = "0.1.0";
+    public const string APVersion = "0.6.8";
     private const string Game = "Elementallis";
 
     public static bool Authenticated;
@@ -51,7 +51,6 @@ public class ArchipelagoClient
     private void SetupSession()
     {
         session.MessageLog.OnMessageReceived += message => ArchipelagoConsole.LogMessage(message.ToString());
-        session.Items.ItemReceived += OnItemReceived;
         session.Socket.ErrorReceived += OnSessionErrorReceived;
         session.Socket.SocketClosed += OnSessionSocketClosed;
     }
@@ -118,7 +117,7 @@ public class ArchipelagoClient
     /// <summary>
     /// something went wrong, or we need to properly disconnect from the server. cleanup and re null our session
     /// </summary>
-    private void Disconnect()
+    public void Disconnect()
     {
         Plugin.BepinLogger.LogDebug("disconnecting from server...");
         session?.Socket.DisconnectAsync();
@@ -129,23 +128,6 @@ public class ArchipelagoClient
     public void SendConsoleMessage(string message)
     {
         session.Socket.SendPacketAsync(new SayPacket { Text = message });
-    }
-
-    /// <summary>
-    /// we received an item so reward it here
-    /// </summary>
-    /// <param name="helper">item helper which we can grab our item from</param>
-    private void OnItemReceived(ReceivedItemsHelper helper)
-    {
-        var receivedItem = helper.DequeueItem();
-
-        if (helper.Index <= ServerData.ReceivedItemIndex) return;
-
-        ServerData.ReceivedItemIndex++;
-
-        // TODO reward the item here
-        // if items can be received while in an invalid state for actually handling them, they can be placed in a local
-        // queue/collection to be handled later
     }
 
     /// <summary>
@@ -167,6 +149,15 @@ public class ArchipelagoClient
     {
         Plugin.BepinLogger.LogError($"Connection to Archipelago lost: {reason}");
         Disconnect();
+    }
+
+    /// <summary>
+    /// Returns all items received by the player from the multiworld so far.
+    /// </summary>
+    /// <returns></returns>
+    public ReadOnlyCollection<ItemInfo> GetAllReceivedItems()
+    {
+        return session.Items.AllItemsReceived;
     }
     
     /// <summary>
@@ -210,7 +201,7 @@ public class ArchipelagoClient
     }
 
     /// <summary>
-    /// Sends the AP location with the given `apLocationId` to the multiworld.
+    /// Sends the AP location with the given <paramref name="apLocationId"/> to the multiworld.
     /// </summary>
     /// <param name="apLocationId">The ID of the location to send.</param>
     public void SendLocation(long apLocationId)

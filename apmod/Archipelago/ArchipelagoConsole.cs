@@ -1,10 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using BepInEx;
-using ElementallisAP.Archipelago;
 using UnityEngine;
 
-namespace ElementallisAP.Utils;
+namespace ElementallisAP.Archipelago;
 
 // shamelessly stolen from oc2-modding https://github.com/toasterparty/oc2-modding/blob/main/OC2Modding/GameLog.cs
 public static class ArchipelagoConsole
@@ -36,6 +35,9 @@ public static class ArchipelagoConsole
     public static void LogMessage(string message)
     {
         if (message.IsNullOrWhiteSpace()) return;
+
+        // Suppress the warning about not supporting compressed websocket connections. Only causes confusion with players
+        if (message.Contains("does not support compressed websocket connections")) return;
 
         if (logLines.Count == MaxLogLines)
         {

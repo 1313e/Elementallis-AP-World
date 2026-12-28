@@ -1,4 +1,6 @@
-﻿using System.Linq;
+﻿using System;
+using System.Diagnostics;
+using System.Linq;
 using System.Reflection;
 using BepInEx;
 using BepInEx.Logging;
@@ -25,7 +27,7 @@ public class Plugin : BaseUnityPlugin
     /// <summary>
     /// List of all scenes in Elementallis that indicate the title screen.
     /// </summary>
-    private static readonly string[] TitleScreenScenes = ["", "TitleScreen"];
+    public static readonly string[] TitleScreenScenes = ["", "TitleScreen"];
 
     /// <summary>
     /// Whether the effects and changes of the APMod should be applied.
@@ -59,16 +61,16 @@ public class Plugin : BaseUnityPlugin
         // show the Archipelago Version and whether we're connected or not
         if (ArchipelagoClient.Authenticated)
         {
-            // if your game doesn't usually show the cursor this line may be necessary
-            UnityEngine.Cursor.visible = false;
-            UnityEngine.Cursor.lockState = CursorLockMode.Locked;
+            // Make sure the cursor is visible while connected at all times
+            UnityEngine.Cursor.visible = true;
+            UnityEngine.Cursor.lockState = CursorLockMode.Confined;
 
             statusMessage = " Status: Connected";
             GUI.Label(new Rect(16, 50, 300, 20), APDisplayInfo + statusMessage);
         }
         else if (TitleScreenScenes.Contains(GameManager.instance.activeScene))
         {
-            // if your game doesn't usually show the cursor this line may be necessary
+            // Make sure the cursor is visible on the title screen
             UnityEngine.Cursor.visible = true;
             UnityEngine.Cursor.lockState = CursorLockMode.Confined;
 
@@ -92,6 +94,29 @@ public class Plugin : BaseUnityPlugin
                 ArchipelagoClient.Connect();
             }
         }
+        else
+        {
+            // Hide the cursor (Elementallis default) if no longer on the title screen and also not connected
+            UnityEngine.Cursor.visible = false;
+            UnityEngine.Cursor.lockState = CursorLockMode.Locked;
+        }
         // this is a good place to create and add a bunch of debug buttons
+    }
+
+    private void Update()
+    {
+        // Process received items for the player
+        ArchipelagoItemHandler.ProcessReceivedItems();
+    }
+
+    private void OnApplicationQuit()
+    {
+        // Forcefully kill the process to prevent Unity from hanging on the Archipelago client disconnect
+        Process.GetCurrentProcess().Kill();
+    }
+
+    private void OnDestroy()
+    {
+        OnApplicationQuit();
     }
 }

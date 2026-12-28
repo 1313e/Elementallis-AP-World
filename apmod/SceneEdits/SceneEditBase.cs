@@ -25,12 +25,12 @@ internal abstract class SceneEditBase
     public abstract void Apply(Scene scene);
     
     /// <summary>
-    /// Finds an object with the given `name` in the provided `scene` and returns it if found.
+    /// Finds an object with the given <paramref name="name"/> in the provided <paramref name="scene"/> and returns it if found.
     /// </summary>
     /// <param name="scene">The Unity <see cref="Scene"/> to search.</param>
-    /// <param name="name">The name of the object to find in the `scene`.</param>
+    /// <param name="name">The name of the object to find in the <paramref name="scene"/>.</param>
     /// <param name="targetPosition">Optionally the position this object is located at. Should only be used if there are
-    /// multiple objects with the same name in the given `scene`.</param>
+    /// multiple objects with the same name in the given <paramref name="scene"/>.</param>
     /// <param name="tolerance">The spatial tolerance when searching for an object by position.</param>
     /// <returns>The found object or null if no object could be found.</returns>
     protected GameObject FindObject(Scene scene, string name, Vector2? targetPosition = null, float tolerance = 0.1f)
@@ -56,12 +56,12 @@ internal abstract class SceneEditBase
     }
     
     /// <summary>
-    /// Disables the object with the given `name` in the provided `scene`.
+    /// Disables the object with the given <paramref name="name"/> in the provided <paramref name="scene"/>.
     /// </summary>
     /// <param name="scene">The Unity <see cref="Scene"/> to search.</param>
-    /// <param name="name">The name of the object to disable in the `scene`.</param>
+    /// <param name="name">The name of the object to disable in the <paramref name="scene"/>.</param>
     /// <param name="targetPosition">Optionally the position this object is located at. Should only be used if there are
-    /// multiple objects with the same name in the given `scene`.</param>
+    /// multiple objects with the same name in the given <paramref name="scene"/>.</param>
     /// <param name="tolerance">The spatial tolerance when searching for an object by position.</param>
     /// <returns>Whether the object was successfully located and disabled.</returns>
     protected bool DisableObject(Scene scene, string name, Vector2? targetPosition = null, float tolerance = 0.1f)
@@ -78,12 +78,12 @@ internal abstract class SceneEditBase
     }
     
     /// <summary>
-    /// Destroys the object with the given `name` in the provided `scene`.
+    /// Destroys the object with the given <paramref name="name"/> in the provided <paramref name="scene"/>.
     /// </summary>
     /// <param name="scene">The Unity <see cref="Scene"/> to search.</param>
-    /// <param name="name">The name of the object to destroy in the `scene`.</param>
+    /// <param name="name">The name of the object to destroy in the <paramref name="scene"/>.</param>
     /// <param name="targetPosition">Optionally the position this object is located at. Should only be used if there are
-    /// multiple objects with the same name in the given `scene`.</param>
+    /// multiple objects with the same name in the given <paramref name="scene"/>.</param>
     /// <param name="tolerance">The spatial tolerance when searching for an object by position.</param>
     /// <returns>Whether the object was successfully located and destroyed.</returns>
     protected bool DestroyObject(Scene scene, string name, Vector2? targetPosition = null, float tolerance = 0.1f)

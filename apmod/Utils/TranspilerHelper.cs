@@ -7,7 +7,7 @@ namespace ElementallisAP.Utils;
 internal static class TranspilerHelper
 {
     /// <summary>
-    /// Checks whether the gem item with given `gemId` should apply for its corresponding ability.
+    /// Checks whether the gem item with given <paramref name="gemId"/> should apply for its corresponding ability.
     /// </summary>
     /// <remarks>
     /// If the APMod is applied, this replaces the vanilla check "gem is equipped" with "owns gem".
@@ -27,7 +27,7 @@ internal static class TranspilerHelper
     }
     
     /// <summary>
-    /// Replaces the gem item check for gem with given `gemId` in the provided `instructions` to use.
+    /// Replaces the gem item check for gem with given <paramref name="gemId"/> in the provided <paramref name="instructions"/> to use.
     /// <see cref="CheckGemCondition"/> instead.
     /// </summary>
     /// <param name="instructions">The IL instructions of the method to patch.</param>

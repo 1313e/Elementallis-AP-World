@@ -39,6 +39,9 @@ internal class SaveSystemPatch
         "CS_Initial_6",
         "CS_Initial_6_End",
         "CS_Initial_7",
+        
+        // Miscellaneous
+        "CS_Xan_0",  // The first Xan cutscene when entering the main Fageda Forest road
     ];
 
     /// <summary>
@@ -99,6 +102,7 @@ internal class SaveSystemPatch
         // Create AP save data object for this slot
         var saveData = new ArchipelagoSaveData
         {
+            outputId = ArchipelagoClient.ServerData.SlotData.outputId,
             checkedLocations = new List<long>(ArchipelagoClient.ServerData.CheckedLocations),
             scoutedLocations = ArchipelagoClient.ServerData.ScoutedLocations,
             receivedItemIndex = ArchipelagoClient.ServerData.ReceivedItemIndex,
@@ -130,6 +134,7 @@ internal class SaveSystemPatch
         {
             // If not, then a new save file is being created. Create AP save data and location scouts.
             _lastSavedJsonSaveData = string.Empty;
+            ArchipelagoClient.ServerData.ClearSave();
             WriteAPSaveData(__instance);
             Plugin.ArchipelagoClient.ScoutLocationsAsync(() => WriteAPSaveData(__instance));
             return;
@@ -182,6 +187,7 @@ internal class SaveSystemPatch
         {
             File.Delete(savePath);
             _lastSavedJsonSaveData = string.Empty;
+            ArchipelagoClient.ServerData.ClearSave();
             Plugin.BepinLogger.LogInfo($"[SaveSystemPatch] Deleted AP data {Path.GetFileName(savePath)}");
         }
     }

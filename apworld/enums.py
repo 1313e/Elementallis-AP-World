@@ -3,6 +3,7 @@ from enum import IntEnum, StrEnum, auto
 
 # All declaration
 __all__ = [
+    "ElementallisElements",
     "ElementallisItemTypes",
     "ElementallisLocationTypes",
     "ElementallisOptionGroups",
@@ -11,13 +12,43 @@ __all__ = [
 
 
 # %% ENUM DEFINITIONS
+class ElementallisElements(IntEnum):
+    """
+    Enum defining the indexes of all elements in Elementallis.
+
+    """
+
+    fire = 0
+    nature = 4
+    ice = 5
+    water = 1
+    earth = 6
+    wind = 3
+    lightning = 2
+    ether = 7
+
+
 class ElementallisItemTypes(IntEnum):
     """
     Enum defining all item types in Elementallis.
 
     """
 
-    coins = 1
+    armor = 1
+    coins = auto()
+    consumable = auto()
+    element = auto()
+    gem = auto()
+    item = auto()
+    journal = auto()
+    heart_container = auto()
+    heart_piece = auto()
+    mana_shard = auto()
+    shield = auto()
+    story = auto()
+    sword = auto()
+    tablet_fragment = auto()
+    temple_scroll = auto()
 
 
 class ElementallisLocationTypes(IntEnum):

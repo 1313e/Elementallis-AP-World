@@ -265,7 +265,6 @@
 * Mana Shard on South West ledge (Rope AND Wind AND Electricity)
 * Mana Shard in House West (Earth)
 * Cauldron of Stew from Renat (no requirements): Cauldron of Stew
-* Flowers from Jacina and Feliu (no requirements): 11 Flowers
 * Double Portion of Stew from Bruguers (Fire AND Couldron of Stew): Double Portion of Stew
 * Watering Can from Quel (Double Portion of Stew): Watering Can
 * Lamp from Ailo (Water AND Watering Can): Lamp
@@ -359,6 +358,7 @@
 
 
 ### Ice Temple
+[//]: # (TODO: Find the missing 2 scrolls)
 * 1F Scroll on Table (no requirements): Scroll 1
 * 1F Chest in Ice Path Room (no requirements): 10 coins
 * 1F Heart Piece Chest (1 Small Key): Heart Piece

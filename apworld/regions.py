@@ -7,7 +7,7 @@ from . import items, requirements
 __all__ = [
     "ElementallisRegionData",
     "REGIONS_DATA",
-    "FAGEDA_FOREST",
+    "FAGEDA_FOREST_OUTER",
 ]
 
 
@@ -38,6 +38,6 @@ class ElementallisRegionData:
 
 
 # %% REGION DECLARATIONS
-FAGEDA_FOREST = ElementallisRegionData(
-    name="Fageda Forest",
+FAGEDA_FOREST_OUTER = ElementallisRegionData(
+    name="Fageda Forest (Outer)",
 )

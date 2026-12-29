@@ -242,8 +242,6 @@ class ElementallisItemData:
     Item type dependent value for this item. For example, for coins, this is the amount. For elements, this is the 
     element index. For items, this is the item ID. If *None*, there is no value associated with this item.
     """
-    prefix: str | None = None
-    "Prefix to use for this item's name. By default, the item type is used"
     ap_id: int = field(init=False)
     "ID of this item within AP"
 
@@ -254,11 +252,8 @@ class ElementallisItemData:
         return self.ap_id
 
     def __post_init__(self):
-        # Add the item type as a prefix to the item name
-        self.name = f"{self.prefix or to_title(self.type.name)} - {self.name}"
-
         # Set AP ID for this item
-        self.ap_id = self.type*1000+(self.value if self.value is not None else 0)
+        self.ap_id = self.type*10000+(self.value if self.value is not None else 0)
 
         # Add self to the dicts
         ITEMS_DATA.append(self)

@@ -12,9 +12,9 @@ namespace ElementallisAP.Patches;
 internal class ChestPatch
 {
     /// <summary>
-    /// The icon to use whenever an AP item is picked up.
+    /// The sprite to use whenever an AP item is picked up.
     /// </summary>
-    private static Sprite apIcon = Array.Find(Resources.FindObjectsOfTypeAll<Sprite>(), s => s.name == "heartpiece_animated_0");  // TODO: Replace with an actual AP icon later
+    private static Sprite apSprite = Array.Find(Resources.FindObjectsOfTypeAll<Sprite>(), s => s.name == "heartpiece_animated_0");  // TODO: Replace with an actual AP icon later
     
     /// <summary>
     /// Replaces the reward in a chest with sending an AP location instead, if this chest is marked as an AP location.
@@ -38,7 +38,7 @@ internal class ChestPatch
         
         // Queue the chest open animation (mimics Chest.SpawnLootAndTriggerMessage)
         __instance.animator.enabled = true;
-        __instance.lootSpriteRenderer.sprite = apIcon;
+        __instance.lootSpriteRenderer.sprite = apSprite;
         __instance.lootSpriteRenderer.enabled = true;
         __instance.animator.SetTrigger("openImportant");
         
@@ -57,7 +57,7 @@ internal class ChestPatch
 
         // Trigger the dialog box (mimics Chest.SpawnLootAndTriggerMessage)
         __instance.StartCoroutine(__instance.dialogBox.TriggerDialog(
-            DialogManagerPatch.APEntityTag,
+            DialogManagerPatch.APLocationTag,
             apLocationId.ToString(),
             0.5f,
             false,

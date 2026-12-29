@@ -11,7 +11,7 @@ __all__ = []
 _ = ElementallisLocationData(
     name="Chest behind Flower",
     type=ElementallisLocationTypes.chest,
-    region=regions.FAGEDA_FOREST,
+    region=regions.FAGEDA_FOREST_OUTER,
     scene=ElementallisScenes.ForestArea,
     index=2,
 )

@@ -11,5 +11,5 @@ public class ArchipelagoSlotData
     /// <summary>
     /// Unique ID that identifies the output generated for this slot.
     /// </summary>
-    public string outputId;
+    public string outputId = "";
 }

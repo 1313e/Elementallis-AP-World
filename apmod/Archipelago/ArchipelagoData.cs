@@ -28,6 +28,7 @@ public class ArchipelagoData
     {
         Uri = "localhost:38281";
         SlotName = "Player1";
+        SlotData = new();
         CheckedLocations = new();
         ScoutedLocations = new();
     }
@@ -37,6 +38,7 @@ public class ArchipelagoData
         Uri = uri;
         SlotName = slotName;
         Password = password;
+        SlotData = new();
         CheckedLocations = new();
         ScoutedLocations = new();
     }

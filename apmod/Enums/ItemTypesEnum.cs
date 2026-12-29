@@ -5,5 +5,19 @@
 /// </summary>
 public enum ItemTypesEnum
 {
-    Coins = 1,
+    Armor = 1,
+    Coins,
+    Consumable,
+    Element,
+    Gem,
+    Item,
+    Journal,
+    HeartContainer,
+    HeartPiece,
+    ManaShard,
+    Shield,
+    Story,
+    Sword,
+    TabletFragment,
+    TempleScroll,
 }

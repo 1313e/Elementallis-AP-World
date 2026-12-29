@@ -239,4 +239,14 @@ public class ArchipelagoClient
         var playerName = scoutedItem.playerId == ServerData.SlotId ? "your" : $"{scoutedItem.playerName}'s";
         return $"You found {playerName} {scoutedItem.itemName}!";
     }
+    
+    /// <summary>
+    /// Retrieves the text to use for an AP item.
+    /// </summary>
+    /// <param name="apItemId">The ID of the AP item to retrieve the item text for.</param>
+    /// <returns>The text to display for this item.</returns>
+    public string GetItemText(long apItemId)
+    {
+        return !Authenticated ? $"You received an AP Item (Item {apItemId})!" : $"You received a/an {session.Items.GetItemName(apItemId)}!";
+    }
 }

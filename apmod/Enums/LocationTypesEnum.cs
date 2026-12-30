@@ -6,4 +6,5 @@
 public enum LocationTypesEnum
 {
     Chest = 1,
+    Loot,
 }

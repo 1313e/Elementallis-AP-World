@@ -10,4 +10,5 @@ public enum ScenesEnum
     DesertArea,
     ForestArea,
     NatureTemple,
+    WindArea,
 }

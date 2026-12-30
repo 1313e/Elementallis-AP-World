@@ -5,8 +5,8 @@ using System.Reflection;
 using BepInEx;
 using BepInEx.Logging;
 using ElementallisAP.Archipelago;
+using ElementallisAP.Patches;
 using ElementallisAP.SceneEdits;
-using ElementallisAP.Utils;
 using HarmonyLib;
 using UnityEngine;
 
@@ -32,7 +32,13 @@ public class Plugin : BaseUnityPlugin
     /// <summary>
     /// The sprite to use whenever an AP item is picked up.
     /// </summary>
-    public static readonly Sprite APSprite = Array.Find(Resources.FindObjectsOfTypeAll<Sprite>(), s => s.name == "heartpiece_animated_0");  // TODO: Replace with an actual AP icon later
+    public static Sprite APSprite
+    {
+        get
+        {
+            return Array.Find(Resources.FindObjectsOfTypeAll<Sprite>(), s => s.name == "manashard_animated_0");  // TODO: Replace with an actual AP icon later
+        }
+    }
 
     /// <summary>
     /// Whether the effects and changes of the APMod should be applied.
@@ -123,5 +129,53 @@ public class Plugin : BaseUnityPlugin
     private void OnDestroy()
     {
         OnApplicationQuit();
+    }
+
+    /// <summary>
+    /// Trigger animation for the player holding the <see cref="APSprite"/> above their head and a textbox with the item
+    /// they sent or received.
+    /// </summary>
+    /// <param name="apId">The ID corresponding to the location/item sent/received.</param>
+    /// <param name="isLocation">Whether this is a location.</param>
+    public static void TriggerImportantItemAnimation(long apId, bool isLocation)
+    {
+        // Stop time for the animation
+        GameManager.instance.timeScale = 0f;
+        Time.timeScale = 0f;
+        var playerAnimations = SCNManagers.instance.player.playerAnimations;
+        playerAnimations.anim.updateMode = AnimatorUpdateMode.UnscaledTime;
+
+        // Play the important item sound effect
+        SYSManagers.instance.sfxManager.PlayClip("ImportantItem");
+        
+        // Assign the APSprite to the player's item obtained animation sprite
+        playerAnimations.itemObtainSprite.sprite = APSprite;
+        playerAnimations.ImportantItemAnimation(true);
+        
+        // Register OnAPDialogEnded callback method for the dialog box closing
+        var dialogBox = SCNManagers.instance.menu.GetComponentInChildren<StaticDialogBox>();
+        dialogBox.onDialogEnded -= OnAPDialogEnded;
+        dialogBox.onDialogEnded += OnAPDialogEnded;
+
+        // Trigger the dialog box
+        SCNManagers.instance.StartCoroutine(dialogBox.TriggerDialog(
+            isLocation ? DialogManagerPatch.APLocationTag : DialogManagerPatch.APItemTag,
+            apId.ToString(),
+            0.5f
+        ));
+    }
+
+    /// <summary>
+    /// Callback method for when the dialog after sending/receiving an AP item ends.
+    /// </summary>
+    public static void OnAPDialogEnded(DialogBox dialogBox)
+    {
+        // Simply resume gameplay like normal when dialog box closes
+        dialogBox.onDialogEnded -= OnAPDialogEnded;
+        Time.timeScale = 1f;
+        GameManager.instance.timeScale = 1f;
+        SCNManagers.instance.player.playerAnimations.anim.updateMode = AnimatorUpdateMode.Normal;
+        SCNManagers.instance.player.playerAnimations.itemObtainSprite.sprite = null;
+        SCNManagers.instance.player.playerAnimations.ImportantItemAnimation(false);
     }
 }

@@ -59,6 +59,7 @@ class ElementallisLocationTypes(IntEnum):
     """
 
     chest = 1
+    loot = auto()
 
 
 class ElementallisOptionGroups(StrEnum):
@@ -84,3 +85,4 @@ class ElementallisScenes(IntEnum):
     DesertArea = auto()
     ForestArea = auto()
     NatureTemple = auto()
+    WindArea = auto()

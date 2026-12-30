@@ -4,6 +4,8 @@ using System.Linq;
 using System.Reflection;
 using ElementallisAP.Enums;
 using ElementallisAP.Models;
+using ElementallisAP.Utils;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace ElementallisAP.SceneEdits;
@@ -76,9 +78,43 @@ internal static class SceneEditManager
 
         // If we have an edit for this scene, apply it
         var parsed = Enum.TryParse<ScenesEnum>(scene.name, out var sceneName);
-        if (parsed && SceneEdits.TryGetValue(sceneName, out var sceneEdit))
+        if (!parsed || !SceneEdits.TryGetValue(sceneName, out var sceneEdit)) return;
+        sceneEdit.Apply(scene);
+        ReplaceRandomizedLootSprites(scene, sceneName);
+    }
+
+    /// <summary>
+    /// Replaces the sprites of all freestanding <see cref="Loot"/> objects in the given <paramref name="scene"/> that
+    /// are marked as AP locations with the <see cref="Plugin.APSprite"/> sprite.
+    /// </summary>
+    /// <param name="scene">The Unity <see cref="Scene"/> that was loaded.</param>
+    /// <param name="sceneName">The name of the given <paramref name="scene"/>.</param>
+    private static void ReplaceRandomizedLootSprites(Scene scene, ScenesEnum sceneName)
+    {
+        // Retrieve the AP locations in this scene
+        var sceneLocations = APLocations[sceneName];
+        
+        // Loop over all loot objects in this scene
+        foreach (var root in scene.GetRootGameObjects())
         {
-            sceneEdit.Apply(scene);
+            foreach (var loot in root.GetComponentsInChildren<Loot>(true))
+            {
+                // Check if this loot is an AP location and return immediately if not
+                var locationData = new LocationData(LocationTypesEnum.Loot, loot.index);
+                if (!loot.active || !sceneLocations.ContainsKey(locationData)) continue;
+                
+                // If for whatever reason this loot object has no sprite, return as well
+                var spriteRenderer = loot.GetComponent<SpriteRenderer>();
+                if (!spriteRenderer) continue;
+                
+                // Override the rendered sprite with the APSprite
+                spriteRenderer.sprite = Plugin.APSprite;
+                
+                // Some sprites have an animator. Replace the sprite in that as well
+                var spriteOverride = loot.gameObject.GetComponent<SpriteOverride>() ?? loot.gameObject.AddComponent<SpriteOverride>();
+                spriteOverride.targetSprite = spriteRenderer.sprite;
+                Plugin.BepinLogger.LogInfo($"[{sceneName}] Replaced sprite for '{loot.transform.parent.name}' with AP sprite.");
+            }
         }
     }
 }

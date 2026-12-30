@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.Models;
 using ElementallisAP.Enums;
 using ElementallisAP.Models;
-using ElementallisAP.Patches;
-using UnityEngine;
 
 namespace ElementallisAP.Archipelago;
 
@@ -180,39 +177,10 @@ internal static class ArchipelagoItemHandler
                 return;
         }
         
-        // If this item is not flagged as progression, we do not want a text box
-        if (!itemInfo.Flags.HasFlag(ItemFlags.Advancement)) return;
-        
-        // Play sound effect for an important item
-        SYSManagers.instance.sfxManager.PlayClip("ImportantItem");
-            
-        // Stop time for the text box
-        GameManager.instance.timeScale = 0f;
-        Time.timeScale = 0f;
-        SCNManagers.instance.player.playerAnimations.anim.updateMode = AnimatorUpdateMode.UnscaledTime;
-            
-        // Register OnAPDialogEnded callback method for the dialog box closing
-        var dialogBox = SCNManagers.instance.menu.GetComponentInChildren<StaticDialogBox>();
-        dialogBox.onDialogEnded -= OnAPDialogEnded;
-        dialogBox.onDialogEnded += OnAPDialogEnded;
-
-        // Trigger the dialog box
-        SCNManagers.instance.StartCoroutine(dialogBox.TriggerDialog(
-            DialogManagerPatch.APItemTag,
-            itemInfo.ItemId.ToString(),
-            0f
-        ));
-    }
-    
-    /// <summary>
-    /// Callback method for when the dialog after receiving an AP item ends.
-    /// </summary>
-    private static void OnAPDialogEnded(DialogBox dialogBox)
-    {
-        // Simply resume gameplay like normal when dialog box closes
-        dialogBox.onDialogEnded -= OnAPDialogEnded;
-        Time.timeScale = 1f;
-        GameManager.instance.timeScale = 1f;
-        SCNManagers.instance.player.playerAnimations.anim.updateMode = AnimatorUpdateMode.Normal;
+        // If this item is flagged as progression, trigger animation for it
+        if (itemInfo.Flags.HasFlag(ItemFlags.Advancement))
+        {
+            Plugin.TriggerImportantItemAnimation(itemInfo.ItemId, false);
+        }
     }
 }

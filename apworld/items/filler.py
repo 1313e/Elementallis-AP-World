@@ -95,21 +95,22 @@ DEFENSE_POTIONS = [
 "List of all defense potions"
 
 
+# TODO: It seems the game has several bugs related to extra hearts. Fix these first before enabling these items
 EXTRA_HEART_POTIONS = [
-    ElementallisFillerItemData(
-        name="Small Extra Heart Potion",
-        type=ElementallisItemTypes.consumable,
-        value=94,
-        classification=ItemClassification.filler,
-        weight=1,
-    ),
-    ElementallisFillerItemData(
-        name="Medium Extra Heart Potion",
-        type=ElementallisItemTypes.consumable,
-        value=130,
-        classification=ItemClassification.filler,
-        weight=1,
-    ),
+    # ElementallisFillerItemData(
+    #     name="Small Extra Heart Potion",
+    #     type=ElementallisItemTypes.consumable,
+    #     value=94,
+    #     classification=ItemClassification.filler,
+    #     weight=1,
+    # ),
+    # ElementallisFillerItemData(
+    #     name="Medium Extra Heart Potion",
+    #     type=ElementallisItemTypes.consumable,
+    #     value=130,
+    #     classification=ItemClassification.filler,
+    #     weight=1,
+    # ),
 ]
 "List of all extra heart potions"
 

@@ -78,6 +78,7 @@ internal static class TranspilerHelper
                     new CodeInstruction(OpCodes.Brfalse, jumpLabel)
                 );
         }
+        
         // Return the newly constructed instructions
         return matcher.InstructionEnumeration();
     }

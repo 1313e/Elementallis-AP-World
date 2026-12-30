@@ -247,6 +247,6 @@ public class ArchipelagoClient
     /// <returns>The text to display for this item.</returns>
     public string GetItemText(long apItemId)
     {
-        return !Authenticated ? $"You received an AP Item (Item {apItemId})!" : $"You received a/an {session.Items.GetItemName(apItemId)}!";
+        return !Authenticated ? $"You received an AP Item (Item {apItemId})!" : $"You received {session.Items.GetItemName(apItemId)}!";
     }
 }

@@ -30,6 +30,11 @@ public class Plugin : BaseUnityPlugin
     public static readonly string[] TitleScreenScenes = ["", "TitleScreen"];
 
     /// <summary>
+    /// The sprite to use whenever an AP item is picked up.
+    /// </summary>
+    public static readonly Sprite APSprite = Array.Find(Resources.FindObjectsOfTypeAll<Sprite>(), s => s.name == "heartpiece_animated_0");  // TODO: Replace with an actual AP icon later
+
+    /// <summary>
     /// Whether the effects and changes of the APMod should be applied.
     /// </summary>
     public static bool ApplyMod()

@@ -134,6 +134,7 @@ internal static class ArchipelagoItemHandler
             case ItemTypesEnum.Gem:
             case ItemTypesEnum.Item:
             case ItemTypesEnum.Journal:
+            case ItemTypesEnum.Ore:
             case ItemTypesEnum.Story:
             case ItemTypesEnum.TempleScroll:
                 inventorySystem.Add(itemDatabase.GetItem(itemData.Value));

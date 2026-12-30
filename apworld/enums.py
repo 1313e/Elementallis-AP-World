@@ -44,6 +44,7 @@ class ElementallisItemTypes(IntEnum):
     heart_container = auto()
     heart_piece = auto()
     mana_shard = auto()
+    ore = auto()
     shield = auto()
     story = auto()
     sword = auto()

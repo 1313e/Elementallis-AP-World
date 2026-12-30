@@ -15,6 +15,7 @@ public enum ItemTypesEnum
     HeartContainer,
     HeartPiece,
     ManaShard,
+    Ore,
     Shield,
     Story,
     Sword,

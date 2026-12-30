@@ -5,6 +5,7 @@ from ..enums import ElementallisItemTypes
 # All declaration
 __all__ = [
     "BESTIARY",
+    "ELEMENTADIUM_ORE",
     "HEART_CONTAINER",
     "HEART_PIECE",
     "MANA_SHARD",
@@ -18,6 +19,14 @@ BESTIARY = ElementallisProgressionItemData(
     name="Bestiary",
     type=ElementallisItemTypes.item,
     value=129,
+)
+
+
+ELEMENTADIUM_ORE = ElementallisProgressionItemData(
+    name="Elementadium Ore",
+    type=ElementallisItemTypes.ore,
+    value=13,
+    count=10,
 )
 
 

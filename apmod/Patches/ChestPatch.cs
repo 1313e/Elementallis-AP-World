@@ -12,11 +12,6 @@ namespace ElementallisAP.Patches;
 internal class ChestPatch
 {
     /// <summary>
-    /// The sprite to use whenever an AP item is picked up.
-    /// </summary>
-    private static Sprite apSprite = Array.Find(Resources.FindObjectsOfTypeAll<Sprite>(), s => s.name == "heartpiece_animated_0");  // TODO: Replace with an actual AP icon later
-    
-    /// <summary>
     /// Replaces the reward in a chest with sending an AP location instead, if this chest is marked as an AP location.
     /// </summary>
     /// <param name="__instance">The <see cref="Chest"/> instance. Provided dynamically by Harmony.</param>
@@ -38,7 +33,7 @@ internal class ChestPatch
         
         // Queue the chest open animation (mimics Chest.SpawnLootAndTriggerMessage)
         __instance.animator.enabled = true;
-        __instance.lootSpriteRenderer.sprite = apSprite;
+        __instance.lootSpriteRenderer.sprite = Plugin.APSprite;
         __instance.lootSpriteRenderer.enabled = true;
         __instance.animator.SetTrigger("openImportant");
         

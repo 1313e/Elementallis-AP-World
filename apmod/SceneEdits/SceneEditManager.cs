@@ -99,7 +99,7 @@ internal static class SceneEditManager
         {
             foreach (var loot in root.GetComponentsInChildren<Loot>(true))
             {
-                // Check if this loot is an AP location and return immediately if not
+                // Check if this loot is an AP location and skip if not
                 var locationData = new LocationData(LocationTypesEnum.Loot, loot.index);
                 if (!loot.active || !sceneLocations.ContainsKey(locationData)) continue;
                 
@@ -107,12 +107,9 @@ internal static class SceneEditManager
                 var spriteRenderer = loot.GetComponent<SpriteRenderer>();
                 if (!spriteRenderer) continue;
                 
-                // Override the rendered sprite with the APSprite
-                spriteRenderer.sprite = Plugin.APSprite;
-                
-                // Some sprites have an animator. Replace the sprite in that as well
+                // Override the sprite in the loot object every frame (in case of animators) with the APSprite
                 var spriteOverride = loot.gameObject.GetComponent<SpriteOverride>() ?? loot.gameObject.AddComponent<SpriteOverride>();
-                spriteOverride.targetSprite = spriteRenderer.sprite;
+                spriteOverride.Initialize(Plugin.APSprite);
                 Plugin.BepinLogger.LogInfo($"[{sceneName}] Replaced sprite for '{loot.transform.parent.name}' with AP sprite.");
             }
         }

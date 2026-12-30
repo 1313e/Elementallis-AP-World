@@ -60,6 +60,7 @@ class ElementallisLocationTypes(IntEnum):
 
     chest = 1
     loot = auto()
+    red_mineral = auto()
 
 
 class ElementallisOptionGroups(StrEnum):
@@ -84,5 +85,6 @@ class ElementallisScenes(IntEnum):
     BeachArea = 1
     DesertArea = auto()
     ForestArea = auto()
+    ForestCaves = auto()
     NatureTemple = auto()
     WindArea = auto()

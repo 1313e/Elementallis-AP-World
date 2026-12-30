@@ -40,6 +40,14 @@ internal class SaveSystemPatch
         "CS_Initial_6_End",
         "CS_Initial_7",
         
+        // Various Fageda Forest cutscenes including the elven elder ambush
+        "CS_Forest_1",
+        "CS_Forest_2",
+        "Elf_Runs_1",
+        "Elf_Runs_2",
+        "CS_Forest_3",
+        "CS_Forest_4",
+        
         // Miscellaneous
         "CS_Xan_0",  // The first Xan cutscene when entering the main Fageda Forest road
     ];

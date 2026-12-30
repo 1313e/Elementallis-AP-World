@@ -4,7 +4,6 @@ using ElementallisAP.Models;
 using ElementallisAP.SceneEdits;
 using HarmonyLib;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace ElementallisAP.Patches;
 
@@ -23,7 +22,7 @@ internal class ChestPatch
         if (!Plugin.ApplyMod()) return true;
         
         // Check if this chest is an AP location and return immediately if not
-        if (!Enum.TryParse<ScenesEnum>(SceneManager.GetActiveScene().name, out var sceneName)) return true;
+        if (!Enum.TryParse<ScenesEnum>(__instance.gameObject.scene.name, out var sceneName)) return true;
         if (!SceneEditManager.APLocations.TryGetValue(sceneName, out var sceneLocations)) return true;
         if (!sceneLocations.TryGetValue(new LocationData(LocationTypesEnum.Chest, __instance.index), out var apLocationId)) return true;
         

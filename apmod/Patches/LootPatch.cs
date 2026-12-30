@@ -6,7 +6,6 @@ using ElementallisAP.Enums;
 using ElementallisAP.Models;
 using ElementallisAP.SceneEdits;
 using HarmonyLib;
-using UnityEngine.SceneManagement;
 
 namespace ElementallisAP.Patches;
 
@@ -38,7 +37,7 @@ internal class LootPatch
         if (!Plugin.ApplyMod() || __instance.index < 0) return true;
         
         // Check if this loot is an AP location and return immediately if not
-        if (!Enum.TryParse<ScenesEnum>(SceneManager.GetActiveScene().name, out var sceneName)) return true;
+        if (!Enum.TryParse<ScenesEnum>(__instance.gameObject.scene.name, out var sceneName)) return true;
         if (!SceneEditManager.APLocations.TryGetValue(sceneName, out var sceneLocations)) return true;
         if (!sceneLocations.TryGetValue(new LocationData(LocationTypesEnum.Loot, __instance.index), out var apLocationId)) return true;
         

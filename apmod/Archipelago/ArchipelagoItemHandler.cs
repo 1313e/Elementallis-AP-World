@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Linq;
+﻿using System.Linq;
 using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.Models;
 using ElementallisAP.Enums;
@@ -9,21 +8,6 @@ namespace ElementallisAP.Archipelago;
 
 internal static class ArchipelagoItemHandler
 {
-    /// <summary>
-    /// Dict of all elements and their corresponding event.
-    /// </summary>
-    private static readonly Dictionary<ElementsEnum, string> ElementEvents = new()
-    {
-        [ElementsEnum.Fire] = "RestoredFire",
-        [ElementsEnum.Nature] = "RestoredNature",
-        [ElementsEnum.Ice] = "RestoredIce",
-        [ElementsEnum.Water] = "RestoredWater",
-        [ElementsEnum.Earth] = "RestoredEarth",
-        [ElementsEnum.Wind] = "RestoredWind",
-        [ElementsEnum.Lightning] = "RestoredLightning",
-        [ElementsEnum.Ether] = "CS_Academy_8_End",
-    };
-
     /// <summary>
     /// List of all heart container events.
     /// </summary>
@@ -117,7 +101,6 @@ internal static class ArchipelagoItemHandler
                 foreach (var element in energySystem.availableAbilities)
                 {
                     if (element.abilityIndex != itemData.Value) continue;
-                    eventLog.AddEvent(ElementEvents[(ElementsEnum)itemData.Value]);
                     element.active = true;
                     break;
                 }

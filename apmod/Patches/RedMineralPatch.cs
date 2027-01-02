@@ -67,9 +67,13 @@ internal class RedMineralTouchOverride : MonoBehaviour
 [HarmonyPatch(typeof(RedMineral))]
 internal class RedMineralPatch
 {
+    /// <summary>
+    /// Converts the freestanding Elementadium Ore node into an AP location, if this node is marked as one.
+    /// </summary>
+    /// <param name="__instance">The <see cref="RedMineral"/> instance. Provided dynamically by Harmony.</param>
     [HarmonyPatch("Start")]
     [HarmonyPostfix]
-    private static void ConvertRedMineralToAPItem(RedMineral __instance)
+    private static void ConvertRedMineralToAPLocation(RedMineral __instance)
     {
         // If the mod is currently disabled or the node has already been collected, do nothing
         if (!Plugin.ApplyMod() || __instance.collected) return;
@@ -81,7 +85,7 @@ internal class RedMineralPatch
 
         // Override the sprite in the node object every frame (in case of animators) with the APSprite
         var spriteRenderer = __instance.spriteRenderer;
-        if (__instance.spriteRenderer)
+        if (spriteRenderer)
         {
             var spriteOverride = spriteRenderer.gameObject.GetComponent<SpriteOverride>() ?? spriteRenderer.gameObject.AddComponent<SpriteOverride>();
             spriteOverride.Initialize(Plugin.APSprite);

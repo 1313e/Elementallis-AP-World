@@ -10,5 +10,6 @@ internal class DesertAreaEdit : SceneEditBase
     public override LocationData[] APLocations => [
         // new(LocationTypesEnum.Chest, 9),  // INT_Chest (9)
     ];
+    public override LocationReplacementData[] APLocationReplacements => [];
     public override void Apply(Scene scene){}
 }

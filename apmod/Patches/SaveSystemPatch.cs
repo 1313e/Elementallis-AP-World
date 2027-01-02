@@ -40,7 +40,11 @@ internal class SaveSystemPatch
         "CS_Initial_6_End",
         "CS_Initial_7",
         
-        // Various Fageda Forest cutscenes including the elven elder ambush
+        // Various Rogentia Volcano cutscenes
+        "CS_Volcano_1",
+        "CS_Volcano_2",
+        
+        // Various Fageda Forest cutscenes
         "CS_Forest_1",
         "CS_Forest_2",
         "Elf_Runs_1",
@@ -166,19 +170,18 @@ internal class SaveSystemPatch
         // Try to load the AP save data
         var savePath = GetAPSaveFilePath(__instance);
         var slotHasSave = __instance.playerGameData is { playerName: not null };
-        if (slotHasSave && File.Exists(savePath))
-        {
-            // Load data from the save data
-            var jsonSaveData = File.ReadAllText(savePath);
-            var saveData = JsonConvert.DeserializeObject<ArchipelagoSaveData>(jsonSaveData);
-            ArchipelagoClient.ServerData.LoadFromSave(saveData);
-            _lastSavedJsonSaveData = jsonSaveData;
+        if (!slotHasSave || !File.Exists(savePath)) return;
+        
+        // Load data from the save data
+        var jsonSaveData = File.ReadAllText(savePath);
+        var saveData = JsonConvert.DeserializeObject<ArchipelagoSaveData>(jsonSaveData);
+        ArchipelagoClient.ServerData.LoadFromSave(saveData);
+        _lastSavedJsonSaveData = jsonSaveData;
             
-            // Make sure all checked locations have been sent to the multiworld
-            Plugin.ArchipelagoClient.SendAllLocations();
-            Plugin.ArchipelagoClient.ScoutLocationsAsync(() => WriteAPSaveData(__instance));
-            Plugin.BepinLogger.LogInfo($"[SaveSystemPatch] Loaded AP data from {Path.GetFileName(savePath)}");
-        }
+        // Make sure all checked locations have been sent to the multiworld
+        Plugin.ArchipelagoClient.SendAllLocations();
+        Plugin.ArchipelagoClient.ScoutLocationsAsync(() => WriteAPSaveData(__instance));
+        Plugin.BepinLogger.LogInfo($"[SaveSystemPatch] Loaded AP data from {Path.GetFileName(savePath)}");
     }
 
     /// <summary>
@@ -191,12 +194,10 @@ internal class SaveSystemPatch
     {
         // Try to delete the AP save data
         var savePath = GetAPSaveFilePath(__instance);
-        if (File.Exists(savePath))
-        {
-            File.Delete(savePath);
-            _lastSavedJsonSaveData = string.Empty;
-            ArchipelagoClient.ServerData.ClearSave();
-            Plugin.BepinLogger.LogInfo($"[SaveSystemPatch] Deleted AP data {Path.GetFileName(savePath)}");
-        }
+        if (!File.Exists(savePath)) return;
+        File.Delete(savePath);
+        _lastSavedJsonSaveData = string.Empty;
+        ArchipelagoClient.ServerData.ClearSave();
+        Plugin.BepinLogger.LogInfo($"[SaveSystemPatch] Deleted AP data {Path.GetFileName(savePath)}");
     }
 }

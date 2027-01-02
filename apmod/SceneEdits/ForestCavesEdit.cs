@@ -10,5 +10,6 @@ internal class ForestCavesEdit : SceneEditBase
     public override LocationData[] APLocations => [
         new(LocationTypesEnum.Loot, 0),  // PU_Journal 15
     ];
+    public override LocationReplacementData[] APLocationReplacements => [];
     public override void Apply(Scene scene){}
 }

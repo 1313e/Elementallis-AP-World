@@ -10,5 +10,6 @@ internal class WindAreaEdit : SceneEditBase
     public override LocationData[] APLocations => [
         new(LocationTypesEnum.Loot, 2),  // PU_Heart Piece (1)
     ];
+    public override LocationReplacementData[] APLocationReplacements => [];
     public override void Apply(Scene scene){}
 }

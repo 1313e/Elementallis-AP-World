@@ -8,8 +8,14 @@ public enum ScenesEnum
 {
     BeachArea = 1,
     DesertArea,
+    EarthTemple,
+    FireTemple,
     ForestArea,
     ForestCaves,
+    IceTemple,
+    LightningTemple,
     NatureTemple,
+    WaterTemple,
     WindArea,
+    WindTemple,
 }

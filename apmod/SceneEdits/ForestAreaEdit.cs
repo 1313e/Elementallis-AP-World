@@ -12,7 +12,7 @@ internal class ForestAreaEdit : SceneEditBase
         // new(LocationTypesEnum.Chest, 9),  // INT_Chest 0!!!!
         new(LocationTypesEnum.RedMineral, 1),  // INT_Mineral_Ore
     ];
-
+    public override LocationReplacementData[] APLocationReplacements => [];
     public override void Apply(Scene scene)
     {
         // Destroy the NPC blocking the way to the Nature Temple until Fire Temple is beaten

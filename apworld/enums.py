@@ -35,6 +35,7 @@ class ElementallisItemTypes(IntEnum):
     """
 
     armor = 1
+    boss_container = auto()
     coins = auto()
     consumable = auto()
     element = auto()
@@ -59,8 +60,11 @@ class ElementallisLocationTypes(IntEnum):
     """
 
     chest = 1
+    heart_container = auto()
     loot = auto()
     red_mineral = auto()
+    replacement = auto()
+    wisp = auto()
 
 
 class ElementallisOptionGroups(StrEnum):
@@ -84,7 +88,13 @@ class ElementallisScenes(IntEnum):
 
     BeachArea = 1
     DesertArea = auto()
+    EarthTemple = auto()
+    FireTemple = auto()
     ForestArea = auto()
     ForestCaves = auto()
+    IceTemple = auto()
+    LightningTemple = auto()
     NatureTemple = auto()
+    WaterTemple = auto()
     WindArea = auto()
+    WindTemple = auto()

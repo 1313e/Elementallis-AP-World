@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using ElementallisAP.Enums;
+﻿using ElementallisAP.Enums;
 using ElementallisAP.Models;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -19,6 +18,11 @@ internal abstract class SceneEditBase
     public abstract LocationData[] APLocations { get;  }
     
     /// <summary>
+    /// List of AP location replacements in this scene.
+    /// </summary>
+    public abstract LocationReplacementData[] APLocationReplacements { get; }
+    
+    /// <summary>
     /// Applies the edits required for this scene.
     /// </summary>
     /// <param name="scene">The Unity <see cref="Scene"/> belonging to the given <see cref="SceneName"/>.</param>
@@ -33,7 +37,7 @@ internal abstract class SceneEditBase
     /// multiple objects with the same name in the given <paramref name="scene"/>.</param>
     /// <param name="tolerance">The spatial tolerance when searching for an object by position.</param>
     /// <returns>The found object or null if no object could be found.</returns>
-    protected GameObject FindObject(Scene scene, string name, Vector2? targetPosition = null, float tolerance = 0.1f)
+    public GameObject FindObject(Scene scene, string name, Vector2? targetPosition = null, float tolerance = 0.1f)
     {
         // Loop over all objects in this scene
         foreach (var root in scene.GetRootGameObjects())

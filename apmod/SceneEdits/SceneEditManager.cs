@@ -2,11 +2,13 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using ElementallisAP.Archipelago;
 using ElementallisAP.Enums;
 using ElementallisAP.Models;
 using ElementallisAP.Utils;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Object = UnityEngine.Object;
 
 namespace ElementallisAP.SceneEdits;
 
@@ -21,6 +23,11 @@ internal static class SceneEditManager
     /// Dict holding all AP locations.
     /// </summary>
     public static readonly Dictionary<ScenesEnum, Dictionary<LocationData, long>> APLocations = new();
+    
+    /// <summary>
+    /// Dict holding all AP location replacements.
+    /// </summary>
+    public static readonly Dictionary<ScenesEnum, Dictionary<LocationReplacementData, long>> APLocationReplacements = new();
 
     /// <summary>
     /// Gets the ID in <see cref="APLocations"/> used for a location with the given <paramref name="locationType"/> and
@@ -53,13 +60,26 @@ internal static class SceneEditManager
             var sceneEdit = (SceneEditBase)Activator.CreateInstance(sceneEditType);
             SceneEdits[sceneEdit.SceneName] = sceneEdit;
             
-            // Retrieve all AP locations from this SceneEdit and store them as well
+            // Store all AP locations from this SceneEdit
             var sceneLocations = new Dictionary<LocationData, long>();
             foreach (var locationData in sceneEdit.APLocations)
             {
                 sceneLocations[locationData] = GetLocationId(sceneEdit.SceneName, locationData.LocationType, locationData.Index);
             }
+            
+            // Store all AP location replacements from this SceneEdit
+            var sceneLocationReplacements = new Dictionary<LocationReplacementData, long>();
+            foreach (var locationReplacementData in sceneEdit.APLocationReplacements)
+            {
+                var locationData = new LocationData(LocationTypesEnum.Replacement, locationReplacementData.Index);
+                var apLocationId = GetLocationId(sceneEdit.SceneName, locationData.LocationType, locationData.Index);
+                sceneLocations[locationData] = apLocationId;
+                sceneLocationReplacements[locationReplacementData] = apLocationId;
+            }
+            
+            // Store both dicts
             APLocations[sceneEdit.SceneName] = sceneLocations;
+            APLocationReplacements[sceneEdit.SceneName] = sceneLocationReplacements;
         }
         
         // Register the OnSceneLoaded method to Unity's SceneManager to apply edits after game finishes loading scenes
@@ -81,6 +101,7 @@ internal static class SceneEditManager
         if (!parsed || !SceneEdits.TryGetValue(sceneName, out var sceneEdit)) return;
         sceneEdit.Apply(scene);
         ReplaceRandomizedLootSprites(scene, sceneName);
+        ApplyAPLocationReplacements(scene, sceneName);
     }
 
     /// <summary>
@@ -114,4 +135,72 @@ internal static class SceneEditManager
             }
         }
     }
+
+    private static void ApplyAPLocationReplacements(Scene scene, ScenesEnum sceneName)
+    {
+        // Retrieve the AP location replacements in this scene
+        var sceneEdit = SceneEdits[sceneName];
+        var sceneLocationReplacements = APLocationReplacements[sceneName];
+        
+        // Loop over all required replacements and perform them if needed
+        foreach (var item in sceneLocationReplacements)
+        {
+            // Try to destroy the object we want to replace
+            var gameObject = sceneEdit.FindObject(scene, item.Key.ObjectName, item.Key.ObjectPosition);
+            if (gameObject)
+            {
+                Object.Destroy(gameObject);
+            }
+            
+            // If this AP location has already been sent, do not create its replacement
+            if (ArchipelagoClient.ServerData.CheckedLocations.Contains(item.Value))
+            {
+                Plugin.BepinLogger.LogInfo($"[{sceneName}] Destroyed '{item.Key.ObjectName}' at {item.Key.ObjectPosition}.'");
+                continue;
+            }
+            
+            // Spawn a replacement object
+            var replacementObject = CreateAPTouchObject(item.Key, item.Value);
+            Plugin.BepinLogger.LogInfo($"[{sceneName}] Replaced '{item.Key.ObjectName}' at {item.Key.ObjectPosition} with AP location {item.Value}.'");
+            
+            // Add this replacement object to the correct parent if it has one defined
+            var parentObject = GameObject.Find(item.Key.ParentName);
+            if (parentObject)
+            {
+                replacementObject.transform.SetParent(parentObject.transform);
+            }
+            else
+            {
+                SceneManager.MoveGameObjectToScene(replacementObject, scene);
+            }
+        }
+    }
+
+    private static GameObject CreateAPTouchObject(LocationReplacementData locationReplacementData, long apLocationId)
+    {
+        // Create new GameObject
+        var gameObject = new GameObject($"APTouchObject_{apLocationId}");
+        gameObject.transform.position = locationReplacementData.ObjectPosition;
+        gameObject.layer = LayerMask.NameToLayer("Solid");
+
+        // Add the APSprite to the object
+        var spriteRenderer = gameObject.AddComponent<SpriteRenderer>();
+        spriteRenderer.sprite = Plugin.APSprite;
+        spriteRenderer.sortingLayerName = "Objects";
+        spriteRenderer.sortingOrder = 0;
+        
+        // Add a box collider to the object
+        var collider = gameObject.AddComponent<BoxCollider2D>();
+        collider.isTrigger = true;
+        collider.size = locationReplacementData.ColliderSize;
+        collider.offset = locationReplacementData.ColliderOffset;
+        
+        // Add the APLocationTouchTrigger to the object
+        var touchTrigger = gameObject.AddComponent<APLocationTouchTrigger>();
+        touchTrigger.Initialize(apLocationId, locationReplacementData.Index);
+        
+        // Return the created object
+        return gameObject;
+    }
+    
 }

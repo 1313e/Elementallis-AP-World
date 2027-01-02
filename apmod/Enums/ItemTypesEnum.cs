@@ -6,6 +6,7 @@
 public enum ItemTypesEnum
 {
     Armor = 1,
+    BossContainer,
     Coins,
     Consumable,
     Element,

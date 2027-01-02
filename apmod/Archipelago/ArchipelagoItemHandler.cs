@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.Models;
 using ElementallisAP.Enums;
@@ -22,6 +23,34 @@ internal static class ArchipelagoItemHandler
         "LightningTempleHeartContainer",
         "TrainingTempleHeartContainer",
     ];
+
+    /// <summary>
+    /// Dictionary of all events that must be set for each boss container.
+    /// </summary>
+    private static readonly Dictionary<int, string[]> BossContainerEvents = new()
+    {
+        [100] = [  // Fire Container
+            "RestoredFire",
+        ],
+        [101] = [  // Nature Container
+            "RestoredNature",
+        ],
+        [102] = [  // Ice Container
+            "RestoredIce",
+        ],
+        [103] = [  // Water Container
+            "RestoredWater",
+        ],
+        [104] = [  // Earth Container
+            "RestoredEarth",
+        ],
+        [105] = [  // Wind Container
+            "RestoredWind",
+        ],
+        [106] = [  // Electricity Container
+            "RestoredLightning",
+        ],
+    };
     
     /// <summary>
     /// Parses the given <paramref name="apItemId"/> to an <see cref="ItemData"/> object.
@@ -86,6 +115,13 @@ internal static class ArchipelagoItemHandler
                 inventorySystem.Add(armorItem);
                 inventorySystem.EquipItem(armorItem.GetType(), armorItem);
                 break;
+            case ItemTypesEnum.BossContainer:
+                inventorySystem.Add(itemDatabase.GetItem(itemData.Value));
+                foreach (var eventName in BossContainerEvents[itemData.Value])
+                {
+                    eventLog.AddEventWithoutSaving(eventName);
+                }
+                break;
             case ItemTypesEnum.Coins:
                 inventorySystem.AddCoin(itemData.Value);
                 break;
@@ -120,7 +156,7 @@ internal static class ArchipelagoItemHandler
                 inventorySystem.Add(itemDatabase.GetItem(itemData.Value));
                 break;
             case ItemTypesEnum.HeartContainer:
-                eventLog.AddEvent(HeartContainerEvents[eventLog.CountHeartContainers()]);
+                eventLog.AddEventWithoutSaving(HeartContainerEvents[eventLog.CountHeartContainers()]);
                 inventorySystem.heartContainers++;
                 healthSystem.UpdateHealth();
                 healthSystem.ReplenishHealth();
@@ -150,8 +186,8 @@ internal static class ArchipelagoItemHandler
                 for (var i = 1; i < 5; i++)
                 {
                     if (eventLog.HasEventHappened($"Tablet{elementName}{i}")) continue;
-                    eventLog.AddEvent($"Tablet{elementName}{i}");
-                    eventLog.AddEvent($"Tablet{i}Placed{elementName}");
+                    eventLog.AddEventWithoutSaving($"Tablet{elementName}{i}");
+                    eventLog.AddEventWithoutSaving($"Tablet{i}Placed{elementName}");
                     break;
                 }
                 break;

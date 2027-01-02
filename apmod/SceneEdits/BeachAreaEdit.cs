@@ -9,6 +9,7 @@ internal class BeachAreaEdit : SceneEditBase
 {
     public override ScenesEnum SceneName => ScenesEnum.BeachArea;
     public override LocationData[] APLocations => [];
+    public override LocationReplacementData[] APLocationReplacements => [];
     public override void Apply(Scene scene)
     {
         // Destroy the ice block in the North of Cales Coast
